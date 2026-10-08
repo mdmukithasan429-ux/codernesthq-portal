@@ -17,7 +17,7 @@ export default function EmailEditor({ initialTemplate, onSuccess }: { initialTem
     extensions: [
       StarterKit,
     ],
-    content: initialTemplate?.html_body || '<p>Hello {{first_name}},</p><p>Welcome to CoderNest!</p>',
+    content: initialTemplate?.html_body || '<p>Hello {{first_name}},</p><p>Welcome to ClippingBD!</p>',
     editorProps: {
       attributes: {
         class: 'prose prose-invert prose-blue max-w-none min-h-[300px] focus:outline-none p-4 bg-slate-100 dark:bg-black/20 rounded-b-xl border border-t-0 border-slate-200 dark:border-white/10 text-slate-900 dark:text-white',
@@ -109,7 +109,7 @@ export default function EmailEditor({ initialTemplate, onSuccess }: { initialTem
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="Welcome to CoderNest!"
+            placeholder="Welcome to ClippingBD!"
             className="w-full bg-slate-100 dark:bg-black/20 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-all"
           />
         </div>

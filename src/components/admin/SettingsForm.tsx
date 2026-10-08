@@ -17,7 +17,7 @@ export default function SettingsForm({ initialSettings }: { initialSettings: any
   const logoInputRef = useRef<HTMLInputElement>(null);
   const faviconInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
-    siteName: initialSettings?.siteName || 'CoderNest',
+    siteName: initialSettings?.siteName || 'ClippingBD',
     siteTitle: initialSettings?.siteTitle || 'Elite B2B software agency',
     logoUrl: initialSettings?.logoUrl || '',
     faviconUrl: initialSettings?.faviconUrl || '',

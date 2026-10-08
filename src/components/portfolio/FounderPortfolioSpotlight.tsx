@@ -38,7 +38,7 @@ const flagshipProjects: FlagshipProject[] = [
     liveUrl: "https://smm-panel-liart.vercel.app/",
   },
   {
-    name: "CoderNest Cinema",
+    name: "ClippingBD Cinema",
     category: "Movie Database & Reviews",
     description: "4K cinema interface, real-time TMDB trending algorithms, and SSR optimization.",
     liveUrl: "https://cine-nest-movie-site.vercel.app/",
@@ -108,7 +108,7 @@ export default function FounderPortfolioSpotlight() {
                   </span>
                 </h3>
                 <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-                  Founder @ CoderNest | Full Stack Web Developer & AI Specialist. Architecting world-class SaaS solutions, high-performance web applications, and intelligent Gemini AI integrations.
+                  Founder @ ClippingBD | Full Stack Web Developer & AI Specialist. Architecting world-class SaaS solutions, high-performance web applications, and intelligent Gemini AI integrations.
                 </p>
               </div>
 

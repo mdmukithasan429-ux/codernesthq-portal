@@ -90,7 +90,7 @@ export async function GET() {
     // Formatting the exact string requested
     const reportString = `Hello everyone 👋
 
-${monthName} ${year} website performance summary for CoderNest — all numbers from our own trackers (CMS stats, live chat, forms), reported separately.
+${monthName} ${year} website performance summary for ClippingBD — all numbers from our own trackers (CMS stats, live chat, forms), reported separately.
 
 📊 Traffic (CMS): ${totalVisitors} visitors · ${totalPageviews} pageviews · avg ${avgTime}s per visit
 📈 Engagement: ${totalVisitors} sessions · ${activeUsers} active users
@@ -105,7 +105,7 @@ ${sortedPages.filter(p => !p[0].includes('localhost') && p[0] !== '/').slice(0, 
 📝 Forms: ${totalLeads} submissions
 🔗 Tracking URLs: ${trackingHits} hits recorded
 
-— CoderNest AI Agent`;
+— ClippingBD AI Agent`;
 
     return NextResponse.json({ success: true, report: reportString });
 

@@ -77,7 +77,7 @@ export async function POST(req: Request) {
 
     await sendOfficialNotification({
       to: validatedData.email,
-      subject: 'Welcome to CoderNest - Your System Access Credentials',
+      subject: 'Welcome to ClippingBD - Your System Access Credentials',
       title: 'Welcome Aboard!',
       message: `Hi ${validatedData.name},\n\nAn administrator has created a system account for you with the role: ${validatedData.role}.\n\nLogin URL: ${loginUrl}\nEmail: ${validatedData.email}\nTemporary Password: ${validatedData.password}\n\nCRITICAL: Please log in immediately and change your password from the Security Settings page.`,
     });

@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     const {
       packageKey = 'custom_package',
       title,
-      description = 'CoderNest Digital Solutions Engineering Package',
+      description = 'ClippingBD Digital Solutions Engineering Package',
       amount,
       currency = 'usd',
       clientName,
@@ -157,7 +157,7 @@ export async function POST(req: NextRequest) {
             currency: currency.toLowerCase(),
             product_data: {
               name: title,
-              description: description || 'CoderNest Digital Solutions Enterprise Engineering Package',
+              description: description || 'ClippingBD Digital Solutions Enterprise Engineering Package',
               images: ['https://codernest.agency/opengraph-image.jpg'],
             },
             unit_amount: numericAmount * 100, // Cents

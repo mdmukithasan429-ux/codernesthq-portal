@@ -54,8 +54,8 @@ export default function Navbar() {
                         <div className="p-2 bg-blue-600 rounded-lg group-hover:rotate-12 transition-transform">
                             <Rocket className="w-5 h-5 text-white" />
                         </div>
-                        <span className="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">
-                            Coder<span className="text-blue-500">Nest</span>
+                        <span className="text-xl font-bold tracking-tighter text-foreground">
+                            Clipping<span className="text-primary">BD</span>
                         </span>
                     </Link>
 

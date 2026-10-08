@@ -83,11 +83,11 @@ export const processPendingEmails = async () => {
       try {
         // Send email
         await transporter.sendMail({
-          from: `"CoderNest" <${settings.smtp_user || process.env.SMTP_USER}>`,
+          from: `"ClippingBD" <${settings.smtp_user || process.env.SMTP_USER}>`,
           to: lead.email,
-          subject: 'Welcome to CoderNest!',
-          text: `Hi ${lead.name},\n\nThank you for your interest in our ${lead.service_type} services. How can we help you today?\n\nBest,\nThe CoderNest Team`,
-          html: `<p>Hi ${lead.name},</p><p>Thank you for your interest in our <strong>${lead.service_type}</strong> services. How can we help you today?</p><br/><p>Best,<br/>The CoderNest Team</p>`,
+          subject: 'Welcome to ClippingBD!',
+          text: `Hi ${lead.name},\n\nThank you for your interest in our ${lead.service_type} services. How can we help you today?\n\nBest,\nThe ClippingBD Team`,
+          html: `<p>Hi ${lead.name},</p><p>Thank you for your interest in our <strong>${lead.service_type}</strong> services. How can we help you today?</p><br/><p>Best,<br/>The ClippingBD Team</p>`,
         });
 
         // Update lead status

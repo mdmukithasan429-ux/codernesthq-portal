@@ -61,6 +61,6 @@ export async function POST(req: NextRequest) {
 export async function GET() {
   return NextResponse.json({
     status: 'online',
-    message: 'CoderNest Lead Harvester Webhook API is active. Send POST requests to this endpoint.',
+    message: 'ClippingBD Lead Harvester Webhook API is active. Send POST requests to this endpoint.',
   });
 }

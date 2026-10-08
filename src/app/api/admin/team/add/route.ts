@@ -60,9 +60,9 @@ export async function POST(request: Request) {
     
     await sendOfficialNotification({
       to: newUser.email!,
-      subject: 'Welcome to CoderNest Team!',
+      subject: 'Welcome to ClippingBD Team!',
       title: 'Welcome Aboard!',
-      message: `Hi ${newUser.name},\n\nYou have been successfully added to the CoderNest team. You can use the credentials below to log in to your dashboard.\n\nLogin URL: ${siteUrl}/auth/login\nEmail: ${newUser.email}\nPassword: ${plainPassword}\n\nWe highly recommend changing your password after your first login.`,
+      message: `Hi ${newUser.name},\n\nYou have been successfully added to the ClippingBD team. You can use the credentials below to log in to your dashboard.\n\nLogin URL: ${siteUrl}/auth/login\nEmail: ${newUser.email}\nPassword: ${plainPassword}\n\nWe highly recommend changing your password after your first login.`,
     });
 
     return NextResponse.json({

@@ -64,7 +64,7 @@ export function DashboardShell({
         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00F2FE] to-[#3B82F6] flex items-center justify-center shadow-[0_0_15px_-3px_rgba(59,130,246,0.3)] dark:shadow-[0_0_15px_-3px_rgba(59,130,246,0.5)]">
           <Zap className="w-4 h-4 text-white" />
         </div>
-        <span className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">CoderNest</span>
+        <span className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">ClippingBD</span>
       </div>
 
       {/* Navigation */}
@@ -114,7 +114,7 @@ export function DashboardShell({
           <div className="w-7 h-7 rounded-md bg-gradient-to-br from-[#00F2FE] to-[#3B82F6] flex items-center justify-center">
             <Zap className="w-3.5 h-3.5 text-white" />
           </div>
-          <span className="font-bold text-slate-900 dark:text-white">CoderNest</span>
+          <span className="font-bold text-slate-900 dark:text-white">ClippingBD</span>
         </div>
         <button 
           onClick={() => setIsMobileMenuOpen(true)}

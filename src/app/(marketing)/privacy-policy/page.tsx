@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Shield } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | CoderNest',
-  description: 'Our Privacy Policy outlines how CoderNest collects, uses, and protects your data when using our digital services and tech portal.',
+  title: 'Privacy Policy | ClippingBD',
+  description: 'Our Privacy Policy outlines how ClippingBD collects, uses, and protects your data when using our digital services and tech portal.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
         <div className="glass dark:bg-slate-900/50 border border-slate-200 dark:border-white/10 p-8 md:p-12 rounded-[2.5rem] prose prose-slate dark:prose-invert prose-blue max-w-none shadow-sm">
           <h2>1. Introduction</h2>
           <p>
-            Welcome to CoderNest ("we", "our", or "us"). We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you visit our website (regardless of where you visit it from) and tell you about your privacy rights and how the law protects you.
+            Welcome to ClippingBD ("we", "our", or "us"). We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you visit our website (regardless of where you visit it from) and tell you about your privacy rights and how the law protects you.
           </p>
 
           <h2>2. The Data We Collect About You</h2>

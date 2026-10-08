@@ -1,5 +1,5 @@
 /**
- * Rate Limiting Utility for CoderNest Portal
+ * Rate Limiting Utility for ClippingBD Portal
  * Powered by Upstash Redis & @upstash/ratelimit (Sliding Window Algorithm)
  *
  * NOTE: Ensure the following environment variables are added to your .env file:

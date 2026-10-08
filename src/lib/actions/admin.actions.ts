@@ -90,7 +90,7 @@ export async function testSmtpConnection(smtpConfig: any) {
     await transporter.sendMail({
       from: smtpConfig.user,
       to: session.user.email as string,
-      subject: 'CoderNest SMTP Test Successful',
+      subject: 'ClippingBD SMTP Test Successful',
       text: 'If you are receiving this, your SMTP configuration is working perfectly!',
       html: '<p>If you are receiving this, your <strong>SMTP configuration</strong> is working perfectly!</p>',
     });

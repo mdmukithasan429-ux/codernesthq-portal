@@ -4,8 +4,8 @@ import { Metadata } from 'next';
 import { sanitizeCustomMarkup } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Our Partners & Recommended Tools | CoderNest',
-  description: 'Discover the best tools and services recommended by CoderNest.',
+  title: 'Our Partners & Recommended Tools | ClippingBD',
+  description: 'Discover the best tools and services recommended by ClippingBD.',
 };
 
 export const revalidate = 60; // Revalidate every minute

@@ -70,7 +70,7 @@ export default function LeadHarvesterPage() {
           Lead Harvester
         </h1>
         <p className="mt-2 text-slate-600 dark:text-slate-400">
-          Extract, validate, and synchronize leads from multiple platforms into the CoderNest CRM.
+          Extract, validate, and synchronize leads from multiple platforms into the ClippingBD CRM.
         </p>
       </div>
 

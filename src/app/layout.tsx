@@ -22,17 +22,17 @@ const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit', display: 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getCachedSystemSettings();
 
-  const siteName = data?.siteName || "CoderNest";
-  const title = data?.siteTitle ? `${siteName} | ${data.siteTitle}` : `${siteName} | B2B Tech Agency & Image Processing SaaS`;
+  const siteName = data?.siteName || "ClippingBD";
+  const title = data?.siteTitle ? `${siteName} | ${data.siteTitle}` : "ClippingBD - Precision Clipping Path & Photo Editing";
 
   return {
     title,
-    description: "Elite B2B software agency and AI-powered image processing SaaS. Web development, SaaS builds, creative image studio, and client portal.",
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://codernest.agency"),
+    description: "Top-rated image editing, clipping path, and background removal services for e-commerce, photographers, and agencies. High quality, 24-hour turnaround. Get a free quote!",
+    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://clippingbd.com"),
     icons: data?.faviconUrl ? { icon: data.faviconUrl } : undefined,
     openGraph: {
       title,
-      description: "Elite software agency + AI image studio. Build faster, look better.",
+      description: "Top-rated image editing, clipping path, and background removal services for e-commerce, photographers, and agencies. High quality, 24-hour turnaround. Get a free quote!",
       type: "website",
     },
   };
@@ -65,8 +65,8 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: data?.siteName || "CoderNest",
-              url: process.env.NEXT_PUBLIC_APP_URL || "https://codernest.agency",
+              name: data?.siteName || "ClippingBD",
+              url: process.env.NEXT_PUBLIC_APP_URL || "https://clippingbd.com",
               logo: data?.logoUrl || undefined,
               contactPoint: data?.primaryEmail ? {
                 "@type": "ContactPoint",

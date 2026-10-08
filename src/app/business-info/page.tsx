@@ -5,7 +5,7 @@ import { Mail, Globe, Search, Phone, ChevronRight, CheckCircle, Github, Linkedin
 import ShareButton from './ShareButton';
 
 export const metadata = {
-  title: 'CoderNest Business Profile | B2B Software Agency',
+  title: 'ClippingBD Business Profile | B2B Software Agency',
   description: 'Verified Enterprise SaaS Provider - Active since 2024. View our contact information, social links, and portfolio.',
 };
 
@@ -21,7 +21,7 @@ export default function BusinessInfoPage() {
             <div className="text-3xl font-black bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">CN</div>
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">CoderNest</h1>
+            <h1 className="text-2xl font-bold tracking-tight">ClippingBD</h1>
             <p className="text-cyan-400/80 text-sm font-medium mt-1">Enterprise B2B Software Agency</p>
           </div>
         </div>

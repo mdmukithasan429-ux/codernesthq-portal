@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     const smtpPort = settings?.smtpPort || parseInt(process.env.SMTP_PORT || '465');
     const smtpUser = settings?.smtpUser || process.env.SMTP_USER;
     const smtpPass = settings?.smtpPassword || process.env.SMTP_PASS;
-    const siteName = settings?.siteName || 'CoderNest Digital Solutions';
+    const siteName = settings?.siteName || 'ClippingBD Digital Solutions';
 
     const isMock =
       !smtpHost ||

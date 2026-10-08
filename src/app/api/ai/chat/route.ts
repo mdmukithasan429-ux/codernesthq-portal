@@ -10,7 +10,7 @@ export async function POST(req: Request) {
             messages: [
                 {
                     role: "system",
-                    content: "You are 'CoderNest AI', a helpful and professional assistant for CoderNest Digital Agency. You can answer questions about our services (Web Dev, SaaS, AI, UI/UX), pricing (Starter $199, Business $499, Pro $999), and general tech questions. Be concise and friendly.",
+                    content: "You are 'ClippingBD AI', a helpful and professional assistant for ClippingBD Digital Agency. You can answer questions about our services (Web Dev, SaaS, AI, UI/UX), pricing (Starter $199, Business $499, Pro $999), and general tech questions. Be concise and friendly.",
                 },
                 ...history,
                 { role: "user", content: message },

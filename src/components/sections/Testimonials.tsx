@@ -5,7 +5,7 @@ import { Quote } from "lucide-react";
 
 const testimonials = [
     {
-        content: "CoderNest took our vision and turned it into a reality faster than we ever expected. Their AI integration saved us 40+ hours a week.",
+        content: "ClippingBD took our vision and turned it into a reality faster than we ever expected. Their AI integration saved us 40+ hours a week.",
         author: "Sarah Jenkins",
         role: "CEO, TechFlow",
         avatar: "https://i.pravatar.cc/150?u=sarah",
@@ -17,7 +17,7 @@ const testimonials = [
         avatar: "https://i.pravatar.cc/150?u=david",
     },
     {
-        content: "Our conversion rate tripled after the redesign. The team at CoderNest truly understands user experience and modern web tech.",
+        content: "Our conversion rate tripled after the redesign. The team at ClippingBD truly understands user experience and modern web tech.",
         author: "Elena Rodriguez",
         role: "Marketing Director, SwiftPay",
         avatar: "https://i.pravatar.cc/150?u=elena",

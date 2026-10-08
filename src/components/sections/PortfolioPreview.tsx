@@ -28,7 +28,7 @@ const projects = [
         liveUrl: "https://smm-panel-liart.vercel.app/",
     },
     {
-        title: "CoderNest Cinema",
+        title: "ClippingBD Cinema",
         category: "Premium Movie Database",
         image: "/uploads/media/1788382441956-422497682-Screenshot2026-09-03at2.53.54AM.png",
         slug: "cine-nest-movie-site-vercel-app",

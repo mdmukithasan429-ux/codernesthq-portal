@@ -194,7 +194,7 @@ export async function POST(req: NextRequest) {
     if (geminiKey && !geminiKey.includes('dummy') && !geminiKey.includes('your_')) {
       try {
         const geminiPrompt = `
-You are a Senior Principal Solutions Architect at 'CoderNest Digital Solutions' (flagship engineering: MedOS hospital suite, SMM Elite marketplace, CoderNest Cinema).
+You are a Senior Principal Solutions Architect at 'ClippingBD Digital Solutions' (flagship engineering: MedOS hospital suite, SMM Elite marketplace, ClippingBD Cinema).
 Generate a professional, realistic engineering project estimate for:
 Client: ${cleanName} (${company || 'Company'})
 Project Type: ${projectType}
@@ -253,7 +253,7 @@ Return ONLY a valid JSON object matching this schema:
             {
               role: 'system',
               content:
-                "You are an expert Solutions Architect at CoderNest. Generate a realistic, enterprise-level technical proposal for the client. Reference our flagship architectures: MedOS, SMM Elite, and CoderNest Cinema. Return pure JSON matching the specified schema.",
+                "You are an expert Solutions Architect at ClippingBD. Generate a realistic, enterprise-level technical proposal for the client. Reference our flagship architectures: MedOS, SMM Elite, and ClippingBD Cinema. Return pure JSON matching the specified schema.",
             },
             {
               role: 'user',

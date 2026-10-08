@@ -4,7 +4,7 @@ import { authOptions } from '@/lib/authOptions';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 
 export const metadata = {
-  title: 'CoderNest | Dashboard',
+  title: 'ClippingBD | Dashboard',
   description: 'Client & Admin Dashboard',
 };
 

@@ -6,7 +6,7 @@ import { Stethoscope, Globe, Film, Tag } from 'lucide-react';
 const DEFAULT_LOGOS = [
   { name: 'MedOS', icon: Stethoscope },
   { name: 'SMM Elite', icon: Globe },
-  { name: 'CoderNest Cinema', icon: Film },
+  { name: 'ClippingBD Cinema', icon: Film },
   { name: 'DevVibe', icon: Tag },
 ];
 

@@ -2,7 +2,7 @@
  * Upstash QStash Client & Background Email Queue Utility
  *
  * Provides resilient serverless message queuing, signature verification,
- * and bulk email job fan-out for CoderNest Portal.
+ * and bulk email job fan-out for ClippingBD Portal.
  *
  * NOTE: Ensure the following environment variables are added to .env:
  * - QSTASH_TOKEN

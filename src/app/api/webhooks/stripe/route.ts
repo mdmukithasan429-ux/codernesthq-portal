@@ -56,7 +56,7 @@ export async function POST(req: Request) {
       const clientEmail = (metadata.clientEmail || session.customer_email || session.customer_details?.email || '').toLowerCase();
       const clientName = metadata.clientName || session.customer_details?.name || 'Valued Client';
       const company = metadata.company || null;
-      const title = metadata.title || 'CoderNest Software Engineering Package';
+      const title = metadata.title || 'ClippingBD Software Engineering Package';
       const leadId = metadata.leadId;
 
       const totalAmount = session.amount_total ? session.amount_total / 100 : 0;
@@ -178,7 +178,7 @@ export async function POST(req: Request) {
       if (clientEmail) {
         await enqueueEmail({
           to: clientEmail,
-          subject: `Payment Receipt: ${invoiceNumber} — CoderNest Digital Solutions`,
+          subject: `Payment Receipt: ${invoiceNumber} — ClippingBD Digital Solutions`,
           html: invoiceHtml,
           clientName,
           companyName: company || undefined,

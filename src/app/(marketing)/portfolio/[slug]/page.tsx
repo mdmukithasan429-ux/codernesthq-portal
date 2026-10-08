@@ -59,8 +59,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!study) return { title: 'Case Study Not Found' };
 
   return {
-    title: study.metaTitle || `${study.title} | CoderNest Case Study`,
-    description: study.metaDesc || (study.challenge ? study.challenge.replace(/<[^>]*>/g, '').substring(0, 150) : 'Explore CoderNest case studies.'),
+    title: study.metaTitle || `${study.title} | ClippingBD Case Study`,
+    description: study.metaDesc || (study.challenge ? study.challenge.replace(/<[^>]*>/g, '').substring(0, 150) : 'Explore ClippingBD case studies.'),
     keywords: study.keywords ? study.keywords.split(',').map(k => k.trim()) : undefined,
   };
 }

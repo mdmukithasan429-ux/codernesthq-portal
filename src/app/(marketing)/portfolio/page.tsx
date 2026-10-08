@@ -8,7 +8,7 @@ import FounderPortfolioSpotlight from '@/components/portfolio/FounderPortfolioSp
 import PortfolioCardActions from '@/components/portfolio/PortfolioCardActions'
 
 export const metadata: Metadata = {
-  title: 'Portfolio | CoderNest — Enterprise Web & Image Studio',
+  title: 'Portfolio | ClippingBD — Enterprise Web & Image Studio',
   description: 'Explore our finest engineering solutions and visual productions. From FinTech dashboards to AI SaaS platforms.',
 }
 

@@ -14,7 +14,7 @@ import {
 } from '@/lib/cache/cached-queries';
 
 export const metadata: Metadata = {
-  title: 'Professional Photo Editing & Clipping Path Services | CoderNest',
+  title: 'Professional Photo Editing & Clipping Path Services | ClippingBD',
   description: 'Clipping Path, Multi-Layer Masking, Ghost Mannequin, and High-End Retouching services starting at $0.20/image for e-commerce and creative studios.',
 };
 

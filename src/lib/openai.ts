@@ -11,7 +11,7 @@ export async function generateQuote(projectDetails: string) {
         messages: [
             {
                 role: "system",
-                content: "You are an expert agency consultant for 'CoderNest'. Based on the user's project description, provide a estimated price range (starting from $200), estimated timeline, and a brief list of recommended features. Keep it professional and concise. Return the response as JSON with keys: estimatedPrice, estimatedTimeline, recommendedFeatures (array), and message.",
+                content: "You are an expert agency consultant for 'ClippingBD'. Based on the user's project description, provide a estimated price range (starting from $200), estimated timeline, and a brief list of recommended features. Keep it professional and concise. Return the response as JSON with keys: estimatedPrice, estimatedTimeline, recommendedFeatures (array), and message.",
             },
             {
                 role: "user",
@@ -30,7 +30,7 @@ export async function generateBlogPost(topic: string) {
         messages: [
             {
                 role: "system",
-                content: "You are a tech blog writer for 'CoderNest'. Generate a professional, SEO-optimized blog post based on the given topic. Include a title, primary keywords, and the content in markdown format. Return as JSON with keys: title, slug, content, keywords.",
+                content: "You are a tech blog writer for 'ClippingBD'. Generate a professional, SEO-optimized blog post based on the given topic. Include a title, primary keywords, and the content in markdown format. Return as JSON with keys: title, slug, content, keywords.",
             },
             {
                 role: "user",

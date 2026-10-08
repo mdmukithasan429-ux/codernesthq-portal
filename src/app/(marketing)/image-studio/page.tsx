@@ -7,7 +7,7 @@ import {
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Image Studio | CoderNest — AI + Human Image Processing',
+  title: 'Image Studio | ClippingBD — AI + Human Image Processing',
   description: 'Professional image processing: AI-automated (Tier A) and human expert editing (Tier B). Background removal, retouching, color grading.',
 };
 

@@ -46,7 +46,7 @@ async function loadSmtpConfig(): Promise<SmtpConfig> {
   const port = settings?.smtpPort || parseInt(process.env.SMTP_PORT || '465', 10);
   const user = settings?.smtpUser || process.env.SMTP_USER || '';
   const pass = settings?.smtpPassword || process.env.SMTP_PASS || '';
-  const siteName = settings?.siteName || 'CoderNest Digital Solutions';
+  const siteName = settings?.siteName || 'ClippingBD Digital Solutions';
 
   const isMock =
     !host ||
@@ -88,7 +88,7 @@ export const { POST } = serve<OnboardingWorkflowPayload>(
       const smtp = await loadSmtpConfig();
       const appUrl = getAppBaseUrl();
 
-      const subject = `Welcome to CoderNest — Architecture & Engineering for ${leadData.name}`;
+      const subject = `Welcome to ClippingBD — Architecture & Engineering for ${leadData.name}`;
 
       const emailHtml = `
 <!DOCTYPE html>
@@ -112,21 +112,21 @@ export const { POST } = serve<OnboardingWorkflowPayload>(
 <body>
   <div class="container">
     <div class="header">
-      <div class="badge">CoderNest Engineering</div>
+      <div class="badge">ClippingBD Engineering</div>
       <h1 class="title">Engineering High-Performance Solutions</h1>
     </div>
     <div class="body">
       <p>Hi ${leadData.name},</p>
-      <p>Thank you for reaching out to <strong>CoderNest Digital Solutions</strong>. We have received your inquiry regarding <strong>${leadData.serviceRequested}</strong>.</p>
+      <p>Thank you for reaching out to <strong>ClippingBD Digital Solutions</strong>. We have received your inquiry regarding <strong>${leadData.serviceRequested}</strong>.</p>
       
-      <p>At CoderNest, our senior full-stack team builds enterprise-grade, highly scalable software platforms utilizing Next.js App Router, TypeScript, Prisma ORM, and high-availability cloud infrastructure.</p>
+      <p>At ClippingBD, our senior full-stack team builds enterprise-grade, highly scalable software platforms utilizing Next.js App Router, TypeScript, Prisma ORM, and high-availability cloud infrastructure.</p>
 
       <div class="highlight-card">
         <div class="highlight-title">Proven Flagship Engineering Projects:</div>
         <p style="margin: 0 0 8px 0; font-size: 13px; color: #94a3b8;">
           • <strong>MedOS:</strong> Comprehensive Hospital Management System with sub-second patient records and role-based workflows.<br/>
           • <strong>SMM Elite:</strong> High-throughput automated digital services marketplace with distributed job queuing.<br/>
-          • <strong>CoderNest Cinema:</strong> High-performance media indexing platform featuring sub-100ms discovery.
+          • <strong>ClippingBD Cinema:</strong> High-performance media indexing platform featuring sub-100ms discovery.
         </p>
         <div>
           <span class="tech-pill">Next.js</span>
@@ -140,11 +140,11 @@ export const { POST } = serve<OnboardingWorkflowPayload>(
 
       <a href="${appUrl}/contact" class="cta-btn">Schedule Architecture Consultation &rarr;</a>
 
-      <p style="margin-top: 24px;">Best regards,<br/><strong>The CoderNest Engineering Team</strong></p>
+      <p style="margin-top: 24px;">Best regards,<br/><strong>The ClippingBD Engineering Team</strong></p>
     </div>
     <div class="footer">
-      &copy; ${new Date().getFullYear()} CoderNest Digital Solutions. All rights reserved.<br/>
-      Sent from our automated onboarding infrastructure. You are receiving this because you initiated an inquiry with CoderNest.
+      &copy; ${new Date().getFullYear()} ClippingBD Digital Solutions. All rights reserved.<br/>
+      Sent from our automated onboarding infrastructure. You are receiving this because you initiated an inquiry with ClippingBD.
     </div>
   </div>
 </body>
@@ -276,7 +276,7 @@ export const { POST } = serve<OnboardingWorkflowPayload>(
         const smtp = await loadSmtpConfig();
         const appUrl = getAppBaseUrl();
 
-        const followUpSubject = `Following up on your software roadmap — CoderNest Engineering`;
+        const followUpSubject = `Following up on your software roadmap — ClippingBD Engineering`;
 
         const followUpHtml = `
 <!DOCTYPE html>
@@ -315,10 +315,10 @@ export const { POST } = serve<OnboardingWorkflowPayload>(
 
       <a href="${appUrl}/contact" class="cta-btn">Book Technical Discovery Session &rarr;</a>
 
-      <p style="margin-top: 24px;">Best regards,<br/><strong>The CoderNest Engineering Team</strong><br/><span style="color: #64748b; font-size: 13px;">Enterprise Full-Stack & Next.js Specialists</span></p>
+      <p style="margin-top: 24px;">Best regards,<br/><strong>The ClippingBD Engineering Team</strong><br/><span style="color: #64748b; font-size: 13px;">Enterprise Full-Stack & Next.js Specialists</span></p>
     </div>
     <div class="footer">
-      &copy; ${new Date().getFullYear()} CoderNest Digital Solutions. All rights reserved.<br/>
+      &copy; ${new Date().getFullYear()} ClippingBD Digital Solutions. All rights reserved.<br/>
       Sent from our automated client onboarding pipeline.
     </div>
   </div>

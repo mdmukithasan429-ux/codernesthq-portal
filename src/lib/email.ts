@@ -32,7 +32,7 @@ export async function sendOfficialNotification(payload: NotificationPayload) {
     });
 
     // 3. Construct the dynamic HTML Email Template
-    const systemName = settings.siteName || 'CoderNest Digital Solutions';
+    const systemName = settings.siteName || 'ClippingBD Digital Solutions';
     const logoUrl = settings.logoUrl || 'https://via.placeholder.com/150x50?text=System+Logo';
     const primaryColor = settings.brandColor || '#3B82F6';
     const secondaryColor = settings.secondaryColor || '#00F2FE';

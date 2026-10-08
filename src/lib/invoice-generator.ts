@@ -1,5 +1,5 @@
 /**
- * CoderNest Invoice Generator Utility
+ * ClippingBD Invoice Generator Utility
  * File: src/lib/invoice-generator.ts
  *
  * Generates enterprise-grade, printable HTML invoice receipts for client billing,
@@ -71,7 +71,7 @@ export function generateInvoiceHtml(data: InvoiceTemplateData): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Invoice ${data.invoiceNumber} — CoderNest Digital Solutions</title>
+  <title>Invoice ${data.invoiceNumber} — ClippingBD Digital Solutions</title>
   <style>
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
@@ -206,7 +206,7 @@ export function generateInvoiceHtml(data: InvoiceTemplateData): string {
 
     <div class="header">
       <div>
-        <div class="brand-title">CoderNest<span class="brand-accent">.</span></div>
+        <div class="brand-title">ClippingBD<span class="brand-accent">.</span></div>
         <p style="margin: 4px 0 0 0; color: #64748b; font-size: 14px;">Enterprise Software & Digital Solutions</p>
         <p style="margin: 2px 0 0 0; color: #64748b; font-size: 13px;">billing@codernest.agency | https://codernest.agency</p>
       </div>
@@ -266,8 +266,8 @@ export function generateInvoiceHtml(data: InvoiceTemplateData): string {
     </div>
 
     <div class="footer">
-      <p style="margin: 0 0 4px 0;">Thank you for partnering with CoderNest Digital Solutions.</p>
-      <p style="margin: 0; font-size: 11px;">Flagship Engineering: MedOS &bull; SMM Elite &bull; CoderNest Cinema &bull; DevVibe</p>
+      <p style="margin: 0 0 4px 0;">Thank you for partnering with ClippingBD Digital Solutions.</p>
+      <p style="margin: 0; font-size: 11px;">Flagship Engineering: MedOS &bull; SMM Elite &bull; ClippingBD Cinema &bull; DevVibe</p>
     </div>
   </div>
 </body>

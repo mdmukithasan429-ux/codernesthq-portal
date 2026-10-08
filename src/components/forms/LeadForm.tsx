@@ -13,6 +13,13 @@ export default function LeadForm() {
     setIsSubmitting(true);
     
     const formData = new FormData(e.currentTarget);
+    // You can append phone and service to message if your CRM only takes name/email/message
+    const service = formData.get('service');
+    const phone = formData.get('phone');
+    const projectDetails = formData.get('message');
+    const combinedMessage = `Service Needed: ${service}\nPhone: ${phone}\nProject Details & Links: ${projectDetails}`;
+    formData.set('message', combinedMessage);
+
     const res = await createLead(formData);
 
     if (res.success) {
@@ -25,14 +32,14 @@ export default function LeadForm() {
     setIsSubmitting(false);
   };
 
-  const inputClasses = "w-full bg-slate-50 dark:bg-black/20 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500";
-  const labelClasses = "block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1";
+  const inputClasses = "w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-muted-foreground";
+  const labelClasses = "block text-sm font-medium text-foreground mb-2";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="name" className={labelClasses}>Full Name</label>
+          <label htmlFor="name" className={labelClasses}>Name</label>
           <input
             type="text"
             id="name"
@@ -43,45 +50,61 @@ export default function LeadForm() {
           />
         </div>
         <div>
-          <label htmlFor="email" className={labelClasses}>Email Address</label>
+          <label htmlFor="email" className={labelClasses}>Work Email</label>
           <input
             type="email"
             id="email"
             name="email"
             required
-            placeholder="john@example.com"
+            placeholder="john@company.com"
             className={inputClasses}
           />
         </div>
       </div>
-      <div>
-        <label htmlFor="company" className={labelClasses}>Company (Optional)</label>
-        <input
-          type="text"
-          id="company"
-          name="company"
-          placeholder="Acme Corp"
-          className={inputClasses}
-        />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label htmlFor="phone" className={labelClasses}>Phone</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+1 (555) 000-0000"
+            className={inputClasses}
+          />
+        </div>
+        <div>
+          <label htmlFor="service" className={labelClasses}>Service Needed</label>
+          <select
+            id="service"
+            name="service"
+            className={inputClasses}
+          >
+            <option value="Clipping Path">Clipping Path</option>
+            <option value="Background Removal">Background Removal</option>
+            <option value="High-End Retouching">High-End Retouching</option>
+            <option value="Ghost Mannequin">Ghost Mannequin</option>
+            <option value="Web Development">Web Development</option>
+          </select>
+        </div>
       </div>
       <div>
-        <label htmlFor="message" className={labelClasses}>How can we help?</label>
+        <label htmlFor="message" className={labelClasses}>Project Details & File Links</label>
         <textarea
           id="message"
           name="message"
           required
           rows={4}
-          placeholder="Tell us about your project..."
+          placeholder="Tell us about your requirements or paste your Dropbox/WeTransfer link..."
           className={`${inputClasses} resize-none`}
         />
       </div>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold rounded-xl transition-all disabled:opacity-50"
+        className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:brightness-110 text-primary-foreground font-bold rounded-xl transition-all disabled:opacity-50 shadow-lg shadow-primary/30"
       >
         <Send className="w-5 h-5" />
-        {isSubmitting ? 'Sending...' : 'Send Message'}
+        {isSubmitting ? 'Sending...' : 'Submit Request'}
       </button>
     </form>
   );

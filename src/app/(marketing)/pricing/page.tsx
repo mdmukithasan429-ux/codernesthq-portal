@@ -3,16 +3,16 @@ import { getCachedPricingPlans } from '@/lib/cache/cached-queries';
 import UniversalPricingSection from '@/components/pricing/UniversalPricingSection';
 
 export const metadata: Metadata = {
-  title: 'Transparent Pricing & Retainers | CoderNest',
+  title: 'Transparent Pricing & Retainers | ClippingBD',
   description: 'Enterprise dual-mode pricing engine for Software Development and Photo Editing services. Transparent hourly rates and fixed milestone retainers.',
   openGraph: {
-    title: 'Transparent Pricing & Retainers | CoderNest',
+    title: 'Transparent Pricing & Retainers | ClippingBD',
     description: 'Enterprise dual-mode pricing engine for Software Development and Photo Editing services. Transparent hourly rates and fixed milestone retainers.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Transparent Pricing & Retainers | CoderNest',
+    title: 'Transparent Pricing & Retainers | ClippingBD',
     description: 'Enterprise dual-mode pricing engine for Software Development and Photo Editing services. Transparent hourly rates and fixed milestone retainers.',
   }
 };

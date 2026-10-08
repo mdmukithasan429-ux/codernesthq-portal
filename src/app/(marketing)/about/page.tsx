@@ -5,17 +5,17 @@ import Image from 'next/image';
 import { getCachedSystemSettings, getCachedTeamMembers } from '@/lib/cache/cached-queries';
 
 export const metadata: Metadata = {
-  title: 'About Us & The Founder | CoderNest',
-  description: 'Learn about CoderNest, our agency history, and meet our founder. We build elite B2B software solutions with cutting-edge tech stacks.',
+  title: 'About Us & The Founder | ClippingBD',
+  description: 'Learn about ClippingBD, our agency history, and meet our founder. We build elite B2B software solutions with cutting-edge tech stacks.',
   openGraph: {
-    title: 'About Us | CoderNest',
-    description: 'Learn about CoderNest and meet our founder.',
+    title: 'About Us | ClippingBD',
+    description: 'Learn about ClippingBD and meet our founder.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us | CoderNest',
-    description: 'Learn about CoderNest and meet our founder.',
+    title: 'About Us | ClippingBD',
+    description: 'Learn about ClippingBD and meet our founder.',
   }
 };
 
@@ -61,7 +61,7 @@ export default async function AboutPage() {
             Building the <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#00F2FE] to-[#3B82F6]">Digital Future</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            CoderNest is an elite B2B software engineering and digital media production agency. We focus on delivering high-performance scalable web applications, robust e-commerce solutions, and premium digital branding.
+            ClippingBD is an elite B2B software engineering and digital media production agency. We focus on delivering high-performance scalable web applications, robust e-commerce solutions, and premium digital branding.
           </p>
           <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
             Led by our founder and Lead Engineer, MD Mukit Hasan, we are physically headquartered in Bangladesh while servicing a global enterprise client base across the US and EU markets.
@@ -95,7 +95,7 @@ export default async function AboutPage() {
               Our Leadership & Team
             </div>
             <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-              The Minds Behind CoderNest
+              The Minds Behind ClippingBD
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-lg">
               We are a team of passionate engineers, designers, and strategists dedicated to crafting exceptional digital experiences.

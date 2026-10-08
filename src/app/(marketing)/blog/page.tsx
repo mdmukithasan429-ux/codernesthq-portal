@@ -5,8 +5,8 @@ import Link from "next/link";
 import { PromotionAd } from "@/components/marketing/PromotionAd";
 
 export const metadata = {
-    title: "Blog | CoderNest",
-    description: "Insights on web development, SaaS, and AI from the CoderNest team.",
+    title: "Blog | ClippingBD",
+    description: "Insights on web development, SaaS, and AI from the ClippingBD team.",
 };
 
 // Incremental Static Regeneration (ISR) - Cache on global Edge CDN for 24h (stale-while-revalidate)

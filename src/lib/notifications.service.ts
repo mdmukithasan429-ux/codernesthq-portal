@@ -75,7 +75,7 @@ export async function dispatchAdminAlert(
     const dispatchPromises = activeChannels.map(async (channel): Promise<ChannelDispatchResult> => {
       try {
         if (channel.platform === 'SMS') {
-          const smsText = `🚨 [CoderNest]\n${title}\n\n${fullMessage}`;
+          const smsText = `🚨 [ClippingBD]\n${title}\n\n${fullMessage}`;
           const res = await sendSms({ to: channel.identifier, message: smsText });
           return {
             channelId: channel.id,
@@ -87,7 +87,7 @@ export async function dispatchAdminAlert(
         }
 
         if (channel.platform === 'WHATSAPP') {
-          const waText = `🚨 *CoderNest Alert: ${title}*\n\n${fullMessage}`;
+          const waText = `🚨 *ClippingBD Alert: ${title}*\n\n${fullMessage}`;
           const res = await sendWhatsAppTextMessage(channel.identifier, waText);
           return {
             channelId: channel.id,
@@ -99,7 +99,7 @@ export async function dispatchAdminAlert(
         }
 
         if (channel.platform === 'TELEGRAM') {
-          const tgText = `🚨 <b>CoderNest Alert: ${title}</b>\n\n${fullMessage.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}`;
+          const tgText = `🚨 <b>ClippingBD Alert: ${title}</b>\n\n${fullMessage.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}`;
           const res = await sendTelegramMessage({ chatId: channel.identifier, text: tgText });
           return {
             channelId: channel.id,

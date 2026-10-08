@@ -76,7 +76,7 @@ export async function saveScrapedLead(rawLeadData: RawLeadData) {
       return { success: false, error: error.message };
     }
 
-    return { success: false, error: error.message || 'Failed to sync lead into CoderNest CRM.' };
+    return { success: false, error: error.message || 'Failed to sync lead into ClippingBD CRM.' };
   }
 }
 

@@ -35,10 +35,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const postUrl = `${SITE_URL}/blog/${slug}`;
     const imageUrl = post.cover_image || post.imageUrl || `${SITE_URL}/default-og.png`;
-    const description = post.excerpt || post.metaDesc || `Read ${post.title} on CoderNest`;
+    const description = post.excerpt || post.metaDesc || `Read ${post.title} on ClippingBD`;
 
     return {
-        title: `${post.title} | CoderNest`,
+        title: `${post.title} | ClippingBD`,
         description: description,
         openGraph: {
             title: post.title,
@@ -97,12 +97,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : new Date(post.createdAt).toISOString(),
         author: {
             "@type": "Organization",
-            name: "CoderNest",
+            name: "ClippingBD",
             url: SITE_URL,
         },
         publisher: {
             "@type": "Organization",
-            name: "CoderNest",
+            name: "ClippingBD",
             url: SITE_URL,
             logo: {
                 "@type": "ImageObject",
@@ -155,7 +155,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-bold">CN</div>
                             <div>
-                                <p className="font-bold text-slate-900 dark:text-white">CoderNest Team</p>
+                                <p className="font-bold text-slate-900 dark:text-white">ClippingBD Team</p>
                                 <p className="text-xs text-slate-500">Expert Insights</p>
                             </div>
                         </div>

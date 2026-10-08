@@ -51,7 +51,7 @@ export async function GET(
       stripeSessionId: invoice.stripeSessionId,
       items: (invoice.items as any) || [
         {
-          name: invoice.description || 'CoderNest Software Engineering Package',
+          name: invoice.description || 'ClippingBD Software Engineering Package',
           unitPrice: invoice.amount,
           total: invoice.amount,
           quantity: 1,
