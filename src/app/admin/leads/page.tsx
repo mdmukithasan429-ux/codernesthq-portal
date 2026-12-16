@@ -61,7 +61,7 @@ const getSourceBadge = (source?: string) => {
   if (!source) return null;
   let colorClass = 'bg-slate-500/10 text-slate-400';
   if (source.includes('Main B2B Agency'))    colorClass = 'bg-indigo-500/10 text-indigo-400';
-  else if (source.includes('ClippingBD'))    colorClass = 'bg-orange-500/10 text-orange-500';
+  else if (source.includes('CoderNestHQ'))    colorClass = 'bg-orange-500/10 text-orange-500';
   else if (source.includes('Personal Portfolio')) colorClass = 'bg-sky-500/10 text-sky-400';
   else if (source.includes('CSV Import') || source.includes('Apollo')) colorClass = 'bg-emerald-500/10 text-emerald-400';
   return (
@@ -436,7 +436,7 @@ export default function AdminLeadsPage() {
 
         {/* Source filter */}
         <div className="flex gap-1 p-1 bg-white/5 rounded-xl border border-white/10 overflow-x-auto">
-          {['all', 'Main B2B Agency', 'ClippingBD', 'Personal Portfolio', 'CSV Import'].map(s => (
+          {['all', 'Main B2B Agency', 'CoderNestHQ', 'Personal Portfolio', 'CSV Import'].map(s => (
             <button
               key={s}
               onClick={() => setSourceFilter(s)}

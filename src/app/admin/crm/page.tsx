@@ -279,7 +279,7 @@ export default function AdminCrmPage() {
             <option value="all">All Sources ({leads.length})</option>
             <option value="Manual / Direct Outreach">Manual / Direct Outreach</option>
             <option value="Main B2B Agency">Main B2B Agency</option>
-            <option value="ClippingBD">ClippingBD</option>
+            <option value="CoderNestHQ">CoderNestHQ</option>
             <option value="Personal Portfolio">Personal Portfolio</option>
             <option value="CSV Import">CSV Import</option>
             {uniqueSources
@@ -288,7 +288,7 @@ export default function AdminCrmPage() {
                   ![
                     'Manual / Direct Outreach',
                     'Main B2B Agency',
-                    'ClippingBD',
+                    'CoderNestHQ',
                     'Personal Portfolio',
                     'CSV Import',
                   ].includes(s)
