@@ -1,23 +1,46 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Script from 'next/script';
 import { Code2, Camera, ExternalLink, ImageIcon } from 'lucide-react'
 import { MotionDiv, MotionH1, MotionP } from '@/components/ui/motion'
 import ImageSlider from '@/components/ui/ImageSlider'
 import { getCachedCaseStudies, getCachedPortfolioImages } from '@/lib/cache/cached-queries';
 import FounderPortfolioSpotlight from '@/components/portfolio/FounderPortfolioSpotlight'
 import PortfolioCardActions from '@/components/portfolio/PortfolioCardActions'
+import type { CaseStudy, PortfolioImage } from '@/types';
 
 export const metadata: Metadata = {
-  title: 'Portfolio | ClippingBD — Enterprise Web & Image Studio',
+  title: 'Portfolio | CoderNestHQ — Enterprise Web & Image Studio',
   description: 'Explore our finest engineering solutions and visual productions. From FinTech dashboards to AI SaaS platforms.',
 }
 
 // Incremental Static Regeneration (ISR) - Cache on global Edge CDN for 24h (stale-while-revalidate)
 export const revalidate = 86400;
 
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernesthq.online";
+
+// Portfolio JSON-LD structured data for Google rich results
+const portfolioJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: "CoderNestHQ Portfolio",
+  description: "Explore our finest engineering solutions and visual productions. From FinTech dashboards to AI SaaS platforms.",
+  creator: {
+    "@type": "Organization",
+    name: "CoderNestHQ",
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.ico`
+  },
+  genre: ["Software Development", "Image Processing", "SaaS", "Web Applications"],
+  audience: {
+    "@type": "Audience",
+    audienceType: "Business decision makers, CTOs, Product Managers"
+  }
+};
+
 export default async function PortfolioPage() {
-  let portfolioImages: any[] = [];
-  let caseStudies: any[] = [];
+  let portfolioImages: PortfolioImage[] = [];
+  let caseStudies: CaseStudy[] = [];
 
   try {
     const [images, studies] = await Promise.all([
@@ -33,6 +56,12 @@ export default async function PortfolioPage() {
 
   return (
     <main className="relative min-h-screen bg-slate-50 dark:bg-black text-slate-900 dark:text-slate-50 overflow-hidden pt-28 pb-24 transition-colors duration-300">
+      {/* Portfolio JSON-LD structured data for Google rich results */}
+      <Script
+        id="portfolio-json-ld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioJsonLd) }}
+      />
       {/* Background ambient glows */}
       <div className="absolute top-20 right-1/4 w-[600px] h-[600px] bg-gradient-to-bl from-[#3B82F6]/10 to-transparent blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-40 left-1/4 w-[600px] h-[600px] bg-gradient-to-tr from-[#00F2FE]/10 to-transparent blur-[120px] pointer-events-none -z-10" />
@@ -57,7 +86,7 @@ export default async function PortfolioPage() {
         </MotionP>
       </div>
 
-      {/* Founder & Lead Architect Showcase (mukit.codernest.cloud) */}
+      {/* Founder & Lead Architect Showcase */}
       <section className="max-w-7xl mx-auto px-4">
         <FounderPortfolioSpotlight />
       </section>

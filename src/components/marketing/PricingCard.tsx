@@ -5,8 +5,10 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Tilt from 'react-parallax-tilt';
 import { useState, useMemo } from 'react';
+import { sanitizeRichHtml } from '@/lib/utils';
+import type { ServicePricing } from '@/types';
 
-export default function PricingCard({ pkg, index = 0 }: { pkg: any, index?: number }) {
+export default function PricingCard({ pkg, index = 0 }: { pkg: Partial<ServicePricing>, index?: number }) {
   // Dynamic Pricing State
   const isDynamic = pkg.tier === 'Dynamic Config';
   const [hours, setHours] = useState(pkg.hourlyLimit || 20);
@@ -17,16 +19,16 @@ export default function PricingCard({ pkg, index = 0 }: { pkg: any, index?: numb
   const multiplier = pkg.marketRateMultiplier || 1.0;
 
   const calculatedPrice = useMemo(() => {
-    if (!isDynamic) return pkg.price;
+    if (!isDynamic) return pkg.price ?? 0;
     let total = baseMonthly + (hours * 50 * multiplier);
     if (advancedSeo) total += 500 * multiplier;
     if (customAutomation) total += 800 * multiplier;
     return Math.round(total);
   }, [isDynamic, pkg.price, baseMonthly, hours, multiplier, advancedSeo, customAutomation]);
 
-  const displayPrice = isDynamic 
-    ? `$${calculatedPrice.toLocaleString()}` 
-    : typeof pkg.price === 'number' ? `$${pkg.price.toLocaleString()}` : pkg.price;
+  const displayPrice = isDynamic
+    ? `$${calculatedPrice.toLocaleString()}`
+    : typeof pkg.price === 'number' ? `$${pkg.price.toLocaleString()}` : (pkg.price ?? '$0');
 
   const cardContent = (
     <div 
@@ -50,9 +52,9 @@ export default function PricingCard({ pkg, index = 0 }: { pkg: any, index?: numb
       )}
 
       {pkg.customHtml ? (
-        <div 
+        <div
           className="h-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-[23px] overflow-hidden [&_svg]:max-w-[24px] [&_svg]:max-h-[24px] [&_svg]:shrink-0"
-          dangerouslySetInnerHTML={{ __html: pkg.customHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(pkg.customHtml) }}
         />
       ) : (
         <div className="h-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-[23px] p-8 md:p-10 flex flex-col relative z-0">

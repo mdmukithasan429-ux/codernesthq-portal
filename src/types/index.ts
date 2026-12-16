@@ -82,6 +82,9 @@ export interface BlogPost {
   published?: boolean;
   status?: string;
   views?: number;
+  metaTitle?: string | null;
+  metaDesc?: string | null;
+  keywords?: string | null;
   createdAt: string | Date;
   updatedAt?: string | Date;
 }
@@ -248,6 +251,16 @@ export interface BeforeAfterShowcase {
 }
 
 export type ChannelPlatform = 'SMS' | 'WHATSAPP' | 'TELEGRAM';
+
+export interface PortfolioImage {
+  id: string;
+  title: string;
+  original_image_url: string;
+  processed_image_url?: string | null;
+  status: string;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+}
 
 export interface AlertChannel {
   id: string;

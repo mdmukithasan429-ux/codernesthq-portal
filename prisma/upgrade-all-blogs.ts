@@ -4,7 +4,7 @@ const prisma = new PrismaClient();
 
 const ctaBox = `
 <div class="p-8 rounded-3xl bg-slate-900 border border-cyan-500/30 my-10 text-white shadow-2xl shadow-cyan-900/20">
-  <h3 class="text-2xl font-bold text-cyan-400 mb-3">Build Scalable Enterprise Apps with CoderNest</h3>
+  <h3 class="text-2xl font-bold text-cyan-400 mb-3">Build Scalable Enterprise Apps with CoderNestHQ</h3>
   <p class="text-slate-300 mb-6 leading-relaxed">Looking to architect high-performance SaaS platforms, custom web applications, or robust cloud infrastructure? Let our expert engineering team accelerate your product roadmap and build resilient systems that scale.</p>
   <a href="/contact" class="inline-block px-8 py-3.5 rounded-xl bg-cyan-500 text-slate-950 font-bold hover:bg-cyan-400 transition-colors shadow-[0_0_15px_rgba(6,182,212,0.4)]">Schedule a Technical Consultation</a>
 </div>
@@ -208,22 +208,22 @@ async function run() {
 
   // 1. Ensure the Engineering Team Author exists
   let author = await prisma.user.findFirst({
-    where: { name: 'CoderNest Engineering Team' }
+    where: { name: 'CoderNestHQ Engineering Team' }
   });
 
   if (!author) {
     author = await prisma.user.create({
       data: {
-        name: 'CoderNest Engineering Team',
-        email: 'engineering@codernest.cloud',
+        name: 'CoderNestHQ Engineering Team',
+        email: 'engineering@codernesthq.online',
         role: 'SUPER_ADMIN',
         image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=150&q=80',
         password: 'DO_NOT_LOGIN_AUTHOR_ACCOUNT'
       }
     });
-    console.log('Created new author: CoderNest Engineering Team');
+    console.log('Created new author: CoderNestHQ Engineering Team');
   } else {
-    console.log('Author found: CoderNest Engineering Team');
+    console.log('Author found: CoderNestHQ Engineering Team');
   }
 
   // 2. Fetch all blogs

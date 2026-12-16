@@ -1,17 +1,30 @@
 import React from 'react';
 import { ExternalLink, Sparkles } from 'lucide-react';
 import { Metadata } from 'next';
-import { sanitizeCustomMarkup } from '@/lib/utils';
+import { sanitizeCustomMarkup, sanitizeRichHtml } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Our Partners & Recommended Tools | ClippingBD',
-  description: 'Discover the best tools and services recommended by ClippingBD.',
+  title: 'Our Partners & Recommended Tools | CoderNestHQ',
+  description: 'Discover the best tools and services recommended by CoderNestHQ.',
 };
 
 export const revalidate = 60; // Revalidate every minute
 
-async function getPromotions() {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.agency';
+interface BrandPromotion {
+  id: string;
+  title: string;
+  targetUrl: string | null;
+  trackingUrl: string | null;
+  slug: string;
+  category: string;
+  adCodeHtml: string | null;
+  clicks: number;
+  isActive: boolean;
+  createdAt: string;
+}
+
+async function getPromotions(): Promise<BrandPromotion[]> {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online';
   try {
     const res = await fetch(`${baseUrl}/api/admin/promotions`, {
       next: { revalidate: 60 }
@@ -26,7 +39,7 @@ async function getPromotions() {
 }
 
 export default async function PartnersPage() {
-  const promotions = await getPromotions();
+  const promotions: BrandPromotion[] = await getPromotions();
 
   return (
     <div className="min-h-screen bg-[#020617] text-white pt-32 pb-20">
@@ -68,9 +81,9 @@ export default async function PartnersPage() {
 
                 <div className="mt-8 relative z-10 w-full flex items-center justify-center min-h-[60px]">
                   {sanitizeCustomMarkup(promo.adCodeHtml) ? (
-                    <div 
+                    <div
                       className="w-full flex justify-center [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-lg"
-                      dangerouslySetInnerHTML={{ __html: sanitizeCustomMarkup(promo.adCodeHtml) ?? '' }} 
+                      dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(sanitizeCustomMarkup(promo.adCodeHtml) ?? '') }}
                     />
                   ) : (
                     <a 

@@ -14,7 +14,7 @@ export async function getGlobalSettings() {
       settings = await prisma.systemSettings.create({
         data: {
           id: 'global_settings',
-          siteName: 'ClippingBD',
+          siteName: 'CoderNestHQ',
           brandColor: '#3B82F6',
         }
       });
@@ -41,7 +41,7 @@ export async function updateGlobalSettings(payload: any) {
       update: updateData,
       create: {
         id: 'global_settings',
-        siteName: 'ClippingBD',
+        siteName: 'CoderNestHQ',
         siteTitle: 'Elite B2B software agency',
         brandColor: '#3B82F6',
         secondaryColor: '#00F2FE',

@@ -42,19 +42,19 @@ const PREDEFINED_TEMPLATES = [
     html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
   <h2>Hi {{name}},</h2>
   <p>I noticed that [Company] is growing quickly, but your website's performance might be holding back conversions.</p>
-  <p>At ClippingBD, we specialize in high-performance Next.js applications that load instantly and scale infinitely.</p>
-  <a href="https://codernest.cloud" style="display: inline-block; padding: 10px 20px; background-color: #3B82F6; color: white; text-decoration: none; border-radius: 5px;">Let's Talk</a>
+  <p>At CoderNestHQ, we specialize in high-performance Next.js applications that load instantly and scale infinitely.</p>
+  <a href="https://codernesthq.online" style="display: inline-block; padding: 10px 20px; background-color: #3B82F6; color: white; text-decoration: none; border-radius: 5px;">Let's Talk</a>
 </div>`
   },
   {
     id: 'free-trial',
     name: 'Free Trial Offer',
-    subject: 'Exclusive: 14-Day Free Trial for ClippingBD',
+    subject: 'Exclusive: 14-Day Free Trial for CoderNestHQ',
     html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; text-align: center;">
   <h2>Unlock Your 14-Day Free Trial</h2>
-  <p>Ready to see what ClippingBD can do for your business?</p>
+  <p>Ready to see what CoderNestHQ can do for your business?</p>
   <p>Start your trial today and get full access to our premium enterprise tools.</p>
-  <a href="https://codernest.cloud/pricing" style="display: inline-block; padding: 12px 24px; background-color: #8B5CF6; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">Start Free Trial</a>
+  <a href="https://codernesthq.online/pricing" style="display: inline-block; padding: 12px 24px; background-color: #8B5CF6; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">Start Free Trial</a>
 </div>`
   },
   {
@@ -64,7 +64,7 @@ const PREDEFINED_TEMPLATES = [
     html: `<div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
   <p>Hi {{name}},</p>
   <p>Just floating this to the top of your inbox. Are you still looking to upgrade your digital infrastructure this quarter?</p>
-  <p>Best regards,<br/>The ClippingBD Team</p>
+  <p>Best regards,<br/>The CoderNestHQ Team</p>
 </div>`
   }
 ];

@@ -51,19 +51,19 @@ const TEMPLATES: TemplateOption[] = [
 
 I came across your tech initiatives at {{company}} and wanted to connect directly regarding your engineering roadmap.
 
-As a Senior Full-Stack Next.js Architect and Node.js specialist at ClippingBD, I specialize in building enterprise-grade web applications with extreme performance, zero-latency caching, and secure API architectures.
+As a Senior Full-Stack Next.js Architect and Node.js specialist at CoderNestHQ, I specialize in building enterprise-grade web applications with extreme performance, zero-latency caching, and secure API architectures.
 
 A few relevant production systems I've architected & shipped:
 - MedOS: Hospital Management System with HIPAA-compliant role-based access control, appointment queues, and real-time patient telemetry.
 - SMM Elite: Automated Digital Agency Marketplace handling high-throughput order processing and automated webhook fulfillment.
-- ClippingBD Cinema: High-performance streaming & movie database with Next.js App Router and edge caching.
+- CoderNest Cinema: High-performance streaming & movie database with Next.js App Router and edge caching.
 
 I am available for immediate high-impact contract or advisory bandwidth. Would you be open to a brief 10-minute sync this week to explore alignment?
 
 Best regards,
 Tushar Mukit
-Principal Full-Stack Architect | ClippingBD Digital Solutions
-https://codernest.agency`,
+Principal Full-Stack Architect | CoderNestHQ Digital Solutions
+https://codernesthq.online`,
   },
   {
     id: 'saas_perf',
@@ -75,7 +75,7 @@ https://codernest.agency`,
 
 I noticed {{company}}'s rapid growth and wanted to connect regarding backend infrastructure scaling and latency optimization.
 
-At ClippingBD, we specialize in eliminating database bottlenecks and implementing serverless edge caching (Prisma ORM, PostgreSQL, Upstash Redis, and QStash background task queues).
+At CoderNestHQ, we specialize in eliminating database bottlenecks and implementing serverless edge caching (Prisma ORM, PostgreSQL, Upstash Redis, and QStash background task queues).
 
 Recent benchmarks from our production deployments:
 - Reduced API heartbeat query times from 4.5s down to <35ms in high-concurrency production environments.
@@ -86,51 +86,51 @@ If your team is currently encountering database bottlenecks, heavy query latency
 
 Warm regards,
 Tushar Mukit
-Lead Software Architect | ClippingBD
-https://codernest.agency`,
+Lead Software Architect | CoderNestHQ
+https://codernesthq.online`,
   },
   {
     id: 'turnkey_agency',
     label: 'Turnkey Web App & MVP Engineering',
     description: 'For founders and product owners looking to launch fast without compromises.',
-    badge: 'DevVibe & ClippingBD Cinema',
+    badge: 'MedOS & CoderNest Cinema',
     subject: 'Accelerating {{company}}\'s Web App MVP & Feature Delivery',
     body: `Hi {{name}},
 
 Reaching out to see if {{company}} currently has bandwidth constraints on upcoming web or product development sprints.
 
-ClippingBD operates as an elite product engineering partner. We take ambitious specifications from design to production deployment with clean TypeScript, Next.js App Router, Tailwind CSS, and scalable cloud integrations.
+CoderNestHQ operates as an elite product engineering partner. We take ambitious specifications from design to production deployment with clean TypeScript, Next.js App Router, Tailwind CSS, and scalable cloud integrations.
 
 Recent flagship launches:
-- DevVibe: Tech-themed apparel e-commerce platform with custom design studio and real-time checkout.
 - MedOS: Enterprise clinic management with appointment dispatch and multi-tenant billing.
-- ClippingBD Cinema: Premium entertainment discovery portal built with edge SSR and dynamic caching.
+- CoderNest Cinema: Premium entertainment discovery portal built with edge SSR and dynamic caching.
+- SMM Elite: Automated Digital Agency Marketplace handling high-throughput order processing.
 
 Happy to share architecture breakdowns or jump on a quick discovery call to see how we can accelerate {{company}}\'s next release.
 
 Cheers,
 Tushar Mukit
-Founder & Lead Architect | ClippingBD Digital Solutions
-https://codernest.agency`,
+Founder & Lead Architect | CoderNestHQ Digital Solutions
+https://codernesthq.online`,
   },
   {
     id: 'custom',
     label: 'Custom Cold Outreach',
     description: 'Write a bespoke personalized cold outreach message from scratch.',
     badge: 'Custom',
-    subject: 'Collaboration opportunity with ClippingBD for {{company}}',
+    subject: 'Collaboration opportunity with CoderNestHQ for {{company}}',
     body: `Hi {{name}},
 
 I've been following the work you're doing at {{company}} and wanted to introduce myself.
 
-At ClippingBD, we build mission-critical web applications, enterprise dashboards, and scalable APIs using Next.js, TypeScript, and Prisma ORM.
+At CoderNestHQ, we build mission-critical web applications, enterprise dashboards, and scalable APIs using Next.js, TypeScript, and Prisma ORM.
 
 Would love to learn more about your current technical focus and see if there is potential for collaboration.
 
 Best regards,
 Tushar Mukit
-ClippingBD Digital Solutions
-https://codernest.agency`,
+CoderNestHQ Digital Solutions
+https://codernesthq.online`,
   },
 ];
 
@@ -521,14 +521,14 @@ export default function QuickOutreachModal({
                     To: <strong className="text-slate-900 dark:text-white">{email || 'prospect@domain.com'}</strong>
                   </span>
                   <span>
-                    From: <strong className="text-slate-900 dark:text-white">ClippingBD Enterprise System</strong>
+                    From: <strong className="text-slate-900 dark:text-white">CoderNestHQ Enterprise System</strong>
                   </span>
                 </div>
                 <div className="whitespace-pre-wrap leading-relaxed">
                   {interpolate(messageBody)}
                 </div>
                 <div className="pt-3 border-t border-slate-200 dark:border-white/10 text-[10px] text-slate-500">
-                  Includes ClippingBD official HTML card styling & footer in final delivered email.
+                  Includes CoderNestHQ official HTML card styling & footer in final delivered email.
                 </div>
               </div>
             )}

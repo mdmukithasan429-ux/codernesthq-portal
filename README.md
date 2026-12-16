@@ -1,4 +1,4 @@
-# CoderNest Portal 🚀
+# CoderNestHQ Portal 🚀
 
 An elite, full-stack B2B agency platform built for high-performance marketing, seamless client management, and automated operations. 
 
@@ -43,8 +43,8 @@ Built with a modern stack featuring **Next.js (App Router)**, **TypeScript**, **
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/codernest-portal.git
-cd codernest-portal
+git clone https://github.com/your-username/codernesthq-portal.git
+cd codernesthq-portal
 ```
 
 ### 2. Install dependencies
@@ -94,4 +94,4 @@ The application is highly optimized for deployment on Vercel.
 
 ---
 
-*Designed and engineered by the CoderNest Team.*
+*Designed and engineered by the CoderNestHQ Team.*

@@ -1252,7 +1252,7 @@ export default function AlertChannelsClient({
                     <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-[11px] text-slate-400 space-y-1">
                       <p className="font-semibold text-slate-300">📌 Telegram Bot Instructions:</p>
                       <p>1. Open <strong className="text-white">@BotFather</strong> on Telegram → send <code className="text-sky-300">/token</code> to get the full token (format: <code className="text-sky-300">8787866779:AA...</code>).</p>
-                      <p>2. Open your bot <strong className="text-white">@ClippingBD_bot</strong> in Telegram and click <strong className="text-white">Start (/start)</strong> so it has permission to message your Chat ID.</p>
+                      <p>2. Open your bot <strong className="text-white">@CoderNestHQ_bot</strong> in Telegram and click <strong className="text-white">Start (/start)</strong> so it has permission to message your Chat ID.</p>
                     </div>
                   </div>
 

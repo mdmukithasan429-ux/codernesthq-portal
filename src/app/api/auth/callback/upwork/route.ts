@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Upwork API credentials not configured in .env' }, { status: 500 });
     }
 
-    const redirectUri = 'https://codernest.cloud/api/auth/callback/upwork';
+    const redirectUri = `${(process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online').replace(/\/$/, '')}/api/auth/callback/upwork`;
 
     // 2. Exchange Code for Access Token
     const tokenResponse = await fetch('https://www.upwork.com/api/v3/oauth2/token', {

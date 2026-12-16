@@ -56,13 +56,13 @@ export async function POST(request: Request) {
     });
 
     // Send onboarding email
-    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.agency';
+    const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online';
     
     await sendOfficialNotification({
       to: newUser.email!,
-      subject: 'Welcome to ClippingBD Team!',
+      subject: 'Welcome to CoderNestHQ Team!',
       title: 'Welcome Aboard!',
-      message: `Hi ${newUser.name},\n\nYou have been successfully added to the ClippingBD team. You can use the credentials below to log in to your dashboard.\n\nLogin URL: ${siteUrl}/auth/login\nEmail: ${newUser.email}\nPassword: ${plainPassword}\n\nWe highly recommend changing your password after your first login.`,
+      message: `Hi ${newUser.name},\n\nYou have been successfully added to the CoderNestHQ team. You can use the credentials below to log in to your dashboard.\n\nLogin URL: ${siteUrl}/auth/login\nEmail: ${newUser.email}\nPassword: ${plainPassword}\n\nWe highly recommend changing your password after your first login.`,
     });
 
     return NextResponse.json({

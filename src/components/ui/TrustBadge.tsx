@@ -1,71 +1,67 @@
 'use client';
 
 /**
- * TrustBadge — Upwork / Fiverr / GitHub social proof badges
+ * TrustBadge — CoderNestHQ trust signals
  */
 
-import { ExternalLink } from 'lucide-react';
+import { ShieldCheck, Award, Code2 } from 'lucide-react';
 
 interface TrustBadgeProps {
-  platform: 'upwork' | 'fiverr' | 'github';
-  label?: string;
-  url: string;
-  metric?: string; // e.g. "Top Rated Plus" or "Level 2"
+  label: string;
+  metric?: string;
+  icon?: React.ReactNode;
 }
 
-const PLATFORM_CONFIG = {
-  upwork: {
-    name: 'Upwork',
-    color: 'text-green-400',
-    bg: 'bg-green-400/10',
-    border: 'border-green-400/20',
-    emoji: '🟢',
+const TRUST_BADGES = [
+  {
+    label: 'Enterprise Grade',
+    metric: 'SOC-2 Ready',
+    icon: <ShieldCheck className="w-4 h-4" />,
+    color: 'text-blue-400',
+    bg: 'bg-blue-400/10',
+    border: 'border-blue-400/20',
   },
-  fiverr: {
-    name: 'Fiverr',
+  {
+    label: 'Client Satisfaction',
+    metric: '4.9/5 Stars',
+    icon: <Award className="w-4 h-4" />,
     color: 'text-emerald-400',
     bg: 'bg-emerald-400/10',
     border: 'border-emerald-400/20',
-    emoji: '💚',
   },
-  github: {
-    name: 'GitHub',
-    color: 'text-slate-300',
-    bg: 'bg-slate-300/10',
-    border: 'border-slate-300/20',
-    emoji: '⚫',
+  {
+    label: 'Open Source',
+    metric: 'MIT Licensed',
+    icon: <Code2 className="w-4 h-4" />,
+    color: 'text-purple-400',
+    bg: 'bg-purple-400/10',
+    border: 'border-purple-400/20',
   },
-};
+];
 
-export default function TrustBadge({ platform, label, url, metric }: TrustBadgeProps) {
-  const config = PLATFORM_CONFIG[platform];
+export default function TrustBadge({ label, metric, icon }: TrustBadgeProps) {
+  const config = TRUST_BADGES.find(b => b.label === label) || TRUST_BADGES[0];
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border ${config.bg} ${config.border} hover:scale-[1.03] transition-all group`}
-    >
-      <span className="text-base">{config.emoji}</span>
+    <div className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border ${config.bg} ${config.border} hover:scale-[1.03] transition-all`}>
+      <span className={config.color}>{icon || config.icon}</span>
       <div>
-        <p className={`text-xs font-bold ${config.color} leading-none`}>{config.name}</p>
-        {(label ?? metric) && (
-          <p className="text-[10px] text-slate-400 mt-0.5">{metric ?? label}</p>
+        <p className={`text-xs font-bold ${config.color} leading-none`}>{config.label}</p>
+        {metric && (
+          <p className="text-[10px] text-slate-400 mt-0.5">{metric}</p>
         )}
       </div>
-      <ExternalLink className={`w-3 h-3 ${config.color} opacity-0 group-hover:opacity-100 transition-opacity`} />
-    </a>
+    </div>
   );
 }
 
 // Pre-configured set for hero sections
-export function TrustBadgeRow({ upworkUrl = '#', fiverrUrl = '#', githubUrl = '#' }) {
+export function TrustBadgeRow() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <TrustBadge platform="upwork"  url={upworkUrl}  metric="Top Rated Plus" />
-      <TrustBadge platform="fiverr"  url={fiverrUrl}  metric="Level 2 Seller" />
-      <TrustBadge platform="github"  url={githubUrl}  metric="Open Source" />
+      {TRUST_BADGES.map((badge) => (
+        <TrustBadge key={badge.label} label={badge.label} metric={badge.metric} icon={badge.icon} />
+      ))}
     </div>
   );
 }

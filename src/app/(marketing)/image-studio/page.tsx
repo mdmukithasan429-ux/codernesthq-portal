@@ -7,7 +7,7 @@ import {
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Image Studio | ClippingBD — AI + Human Image Processing',
+  title: 'Image Studio | CoderNestHQ — AI + Human Image Processing',
   description: 'Professional image processing: AI-automated (Tier A) and human expert editing (Tier B). Background removal, retouching, color grading.',
 };
 
@@ -67,11 +67,7 @@ export default function ImageStudioPage() {
           </div>
 
           <div className="pt-2 flex justify-center">
-            <TrustBadgeRow
-              upworkUrl="https://upwork.com"
-              fiverrUrl="https://fiverr.com"
-              githubUrl="https://github.com"
-            />
+            <TrustBadgeRow />
           </div>
         </div>
       </section>
@@ -137,10 +133,10 @@ export default function ImageStudioPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                {['Results in &lt;60 seconds', 'AI background removal', 'Auto color correction', '$2 per image after trial'].map(f => (
+                {['Results in <60 seconds', 'AI background removal', 'Auto color correction', '$2 per image after trial'].map(f => (
                   <p key={f} className="flex items-center gap-2 text-sm text-slate-300">
                     <span className="text-blue-400">✓</span>
-                    <span dangerouslySetInnerHTML={{ __html: f }} />
+                    <span>{f}</span>
                   </p>
                 ))}
               </div>

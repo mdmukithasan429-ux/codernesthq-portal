@@ -195,7 +195,7 @@ export async function sendEmailCampaignAction(formData: FormData) {
     }
     // ─── QSTASH ASYNCHRONOUS QUEUEING (Recommended) ───────────────────────────
     if (isQStashConfigured) {
-      const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.agency';
+      const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online';
       const baseUrl = rawAppUrl.replace(/\/$/, '');
 
       const emailJobs: EmailJobPayload[] = targetLeads.map((lead) => {
@@ -278,7 +278,7 @@ export async function sendEmailCampaignAction(formData: FormData) {
         .replace(/\{\{company\}\}/gi, companyName);
 
       if (lead.id) {
-        const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.cloud';
+        const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online';
         const baseUrl = rawAppUrl.replace(/\/$/, '');
 
         // URL rewrite for click tracking

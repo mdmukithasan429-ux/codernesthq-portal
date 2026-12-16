@@ -7,6 +7,7 @@ import "highlight.js/styles/atom-one-dark-reasonable.css";
 import { Copy } from "lucide-react";
 import { createRoot } from "react-dom/client";
 import { toast } from "react-hot-toast";
+import { sanitizeRichHtml } from "@/lib/utils";
 
 const CopyButton = ({ text }: { text: string }) => {
   return (
@@ -78,9 +79,17 @@ export default function BlogRenderer({ html }: { html: string }) {
     parts.push({ type: 'html', content: html.slice(lastIndex) });
   }
 
+  // Sanitize all HTML content parts
+  const sanitizedParts = parts.map(part => {
+    if (part.type === 'html' && part.content) {
+      return { ...part, content: sanitizeRichHtml(part.content) };
+    }
+    return part;
+  });
+
   return (
     <div ref={containerRef} className="prose prose-lg prose-slate dark:prose-invert max-w-none">
-      {parts.map((part, i) => (
+      {sanitizedParts.map((part, i) => (
         <Fragment key={i}>
           {part.type === 'html' ? (
             <div dangerouslySetInnerHTML={{ __html: part.content! }} />

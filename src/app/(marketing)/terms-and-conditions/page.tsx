@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions | ClippingBD',
-  description: 'Our Terms and Conditions covering software development, digital solutions, and user responsibilities at ClippingBD.',
+  title: 'Terms and Conditions | CoderNestHQ',
+  description: 'Our Terms and Conditions covering software development, digital solutions, and user responsibilities at CoderNestHQ.',
 };
 
 export default function TermsPage() {
@@ -33,7 +33,7 @@ export default function TermsPage() {
 
           <h2>2. Services and Software Development</h2>
           <p>
-            ClippingBD provides elite B2B software engineering, web infrastructure management, e-commerce solutions, and digital branding. 
+            CoderNestHQ provides elite B2B software engineering, web infrastructure management, e-commerce solutions, and digital branding. 
           </p>
           <ul>
             <li>All timelines and deliverables discussed are estimates unless formalized in a binding Statement of Work (SOW) or contract.</li>
@@ -42,7 +42,7 @@ export default function TermsPage() {
 
           <h2>3. Intellectual Property Rights</h2>
           <p>
-            Unless otherwise stated in a specific contract, all materials, custom code, architecture, and design created by ClippingBD remain our intellectual property until full payment is received. Upon full payment, the specific rights outlined in your contract will be transferred to you.
+            Unless otherwise stated in a specific contract, all materials, custom code, architecture, and design created by CoderNestHQ remain our intellectual property until full payment is received. Upon full payment, the specific rights outlined in your contract will be transferred to you.
           </p>
 
           <h2>4. User Responsibilities</h2>
@@ -57,17 +57,17 @@ export default function TermsPage() {
 
           <h2>5. Limitation of Liability</h2>
           <p>
-            In no event shall ClippingBD or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials or software on our platform, even if ClippingBD or an authorized representative has been notified orally or in writing of the possibility of such damage.
+            In no event shall CoderNestHQ or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials or software on our platform, even if CoderNestHQ or an authorized representative has been notified orally or in writing of the possibility of such damage.
           </p>
 
           <h2>6. Revisions and Errata</h2>
           <p>
-            The materials appearing on our website could include technical, typographical, or photographic errors. ClippingBD does not warrant that any of the materials on its website are accurate, complete, or current. We may make changes to the materials contained on its website at any time without notice.
+            The materials appearing on our website could include technical, typographical, or photographic errors. CoderNestHQ does not warrant that any of the materials on its website are accurate, complete, or current. We may make changes to the materials contained on its website at any time without notice.
           </p>
 
           <h2>7. Contact Information</h2>
           <p>
-            For any questions or concerns regarding these Terms and Conditions, please contact us via our <Link href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">Contact Page</Link> or email us directly at <a href="mailto:admin@codernest.cloud" className="text-blue-600 dark:text-blue-400 hover:underline">admin@codernest.cloud</a>.
+            For any questions or concerns regarding these Terms and Conditions, please contact us via our <Link href="/contact" className="text-blue-600 dark:text-blue-400 hover:underline">Contact Page</Link> or email us directly at <a href="mailto:contact@codernesthq.online" className="text-blue-600 dark:text-blue-400 hover:underline">contact@codernesthq.online</a>.
           </p>
         </div>
       </div>

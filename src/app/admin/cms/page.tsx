@@ -21,7 +21,7 @@ const CMS_SECTIONS = [
     href: '/admin/services',
     icon: Scissors,
     label: 'Photo Services & Showcases',
-    description: 'Manage ClippingBD services, Photoshop features, and interactive Before/After sliders.',
+    description: 'Manage CoderNestHQ photo editing services, Photoshop features, and interactive Before/After sliders.',
     color: 'text-emerald-400',
     bg: 'bg-emerald-400/10',
     border: 'border-emerald-400/20',

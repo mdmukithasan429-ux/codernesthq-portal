@@ -11,6 +11,7 @@ import { ArrowLeft, ExternalLink, Target, Lightbulb, TrendingUp, Code2 } from 'l
 import type { Metadata } from 'next';
 import LiveInteractiveViewer from '@/components/portfolio/LiveInteractiveViewer';
 import { unstable_cache } from 'next/cache';
+import { sanitizeRichHtml } from '@/lib/utils';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -59,8 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!study) return { title: 'Case Study Not Found' };
 
   return {
-    title: study.metaTitle || `${study.title} | ClippingBD Case Study`,
-    description: study.metaDesc || (study.challenge ? study.challenge.replace(/<[^>]*>/g, '').substring(0, 150) : 'Explore ClippingBD case studies.'),
+    title: study.metaTitle || `${study.title} | CoderNestHQ Case Study`,
+    description: study.metaDesc || (study.challenge ? study.challenge.replace(/<[^>]*>/g, '').substring(0, 150) : 'Explore CoderNestHQ case studies.'),
     keywords: study.keywords ? study.keywords.split(',').map(k => k.trim()) : undefined,
   };
 }
@@ -82,6 +83,11 @@ export async function processRequest(input: RequestPayload) {
     
   return { success: true, data: result };
 }`;
+
+  // Sanitize user-generated HTML content
+  const sanitizedChallenge = sanitizeRichHtml(study.challenge);
+  const sanitizedSolution = sanitizeRichHtml(study.solution);
+  const sanitizedResults = sanitizeRichHtml(study.results ?? 'Significant improvement in performance, scalability, and client satisfaction.');
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
@@ -152,7 +158,7 @@ export async function processRequest(input: RequestPayload) {
               <Target className="w-6 h-6 text-red-500 dark:text-red-400" />
             </div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">The Challenge</h2>
-            <div className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-slate dark:prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: study.challenge }} />
+            <div className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-slate dark:prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedChallenge }} />
           </div>
 
           {/* Solution */}
@@ -161,7 +167,7 @@ export async function processRequest(input: RequestPayload) {
               <Lightbulb className="w-6 h-6 text-blue-500 dark:text-blue-400" />
             </div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Our Solution</h2>
-            <div className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-slate dark:prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: study.solution }} />
+            <div className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-slate dark:prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedSolution }} />
           </div>
 
           {/* Results */}
@@ -170,7 +176,7 @@ export async function processRequest(input: RequestPayload) {
               <TrendingUp className="w-6 h-6 text-green-500 dark:text-green-400" />
             </div>
             <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Results & Impact</h2>
-            <div className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-slate dark:prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: study.results ?? 'Significant improvement in performance, scalability, and client satisfaction.' }} />
+            <div className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-slate dark:prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedResults }} />
           </div>
         </div>
 

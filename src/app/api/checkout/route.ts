@@ -14,11 +14,11 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        let productName = `ClippingBD - ${planName} Plan`;
+        let productName = `CoderNestHQ - ${planName} Plan`;
         let productDescription = `Payment for project: ${projectId || 'Universal Project'}`;
 
         if (type === 'image_credits') {
-            productName = `ClippingBD - ${planName}`;
+            productName = `CoderNestHQ - ${planName}`;
             productDescription = `Purchase of Image Editing Credits`;
         }
 

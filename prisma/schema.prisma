@@ -182,7 +182,7 @@ model PortfolioImage {
 model SystemSettings {
   id                  String   @id @default("global_settings") @map("_id")
   // Branding
-  siteName            String   @default("CoderNest")
+  siteName            String   @default("CoderNestHQ")
   siteTitle           String   @default("Elite B2B software agency")
   logoUrl             String?
   faviconUrl          String?
@@ -397,7 +397,7 @@ model EmailTrackingLog {
   lead       Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
-// ── Photo Editing Services & Pricing Models (ClippingBD Engine) ─────────────
+// ── Photo Editing Services & Pricing Models (CoderNestHQ Engine) ────────────
 
 model PhotoService {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId

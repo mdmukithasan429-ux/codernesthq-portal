@@ -75,7 +75,7 @@ function ApiSettingsContent() {
           API Integrations
         </h1>
         <p className="mt-2 text-slate-600 dark:text-slate-400">
-          Manage API keys and webhook URLs to connect ClippingBD with external freelancing platforms.
+          Manage API keys and webhook URLs to connect CoderNestHQ with external freelancing platforms.
         </p>
       </div>
 

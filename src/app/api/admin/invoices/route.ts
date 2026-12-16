@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
           paymentMethod: invoice.paymentMethod,
           items: [
             {
-              name: invoice.description || 'ClippingBD Software Engineering Package',
+              name: invoice.description || 'CoderNestHQ Software Engineering Package',
               unitPrice: invoice.amount,
               total: invoice.amount,
               quantity: 1,
@@ -102,9 +102,9 @@ export async function POST(req: NextRequest) {
         });
 
         await transporter.sendMail({
-          from: `"ClippingBD" <${user}>`,
+          from: `"CoderNestHQ" <${user}>`,
           to: invoice.clientEmail!,
-          subject: `Invoice ${invoice.invoiceNumber} from ClippingBD`,
+          subject: `Invoice ${invoice.invoiceNumber} from CoderNestHQ`,
           html: htmlContent,
         });
       } else {

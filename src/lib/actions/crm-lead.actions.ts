@@ -49,7 +49,7 @@ export interface QuickOutreachResult {
 }
 
 /**
- * Wraps plaintext email body into a sleek, branded ClippingBD dark/light HTML template
+ * Wraps plaintext email body into a sleek, branded CoderNestHQ dark/light HTML template
  */
 function formatOutreachHtml(name: string, company: string | null, messageBody: string): string {
   // Convert newlines into paragraphs or line breaks
@@ -76,15 +76,15 @@ function formatOutreachHtml(name: string, company: string | null, messageBody: s
 <body>
   <div class="card">
     <div class="header">
-      <div class="brand">ClippingBD<span>.</span></div>
+      <div class="brand">CoderNestHQ<span>.</span></div>
     </div>
     <div class="body">
       ${paragraphs}
     </div>
     <div class="footer">
-      <strong>ClippingBD Digital Solutions</strong> &bull; Enterprise Full-Stack & Next.js Specialists<br/>
-      Flagship Systems: MedOS &bull; SMM Elite &bull; ClippingBD Cinema &bull; DevVibe<br/>
-      <a href="https://codernest.agency" style="color: #2563eb; text-decoration: none;">https://codernest.agency</a>
+      <strong>CoderNestHQ Digital Solutions</strong> &bull; Enterprise Full-Stack & Next.js Specialists<br/>
+      Flagship Systems: MedOS &bull; SMM Elite &bull; CoderNest Cinema &bull; DevVibe<br/>
+      <a href="https://codernesthq.online" style="color: #2563eb; text-decoration: none;">https://codernesthq.online</a>
     </div>
   </div>
 </body>

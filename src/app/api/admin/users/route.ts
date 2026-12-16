@@ -73,11 +73,11 @@ export async function POST(req: Request) {
       },
     });
 
-    const loginUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.com'}/auth/login`;
+    const loginUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online'}/auth/login`;
 
     await sendOfficialNotification({
       to: validatedData.email,
-      subject: 'Welcome to ClippingBD - Your System Access Credentials',
+      subject: 'Welcome to CoderNestHQ - Your System Access Credentials',
       title: 'Welcome Aboard!',
       message: `Hi ${validatedData.name},\n\nAn administrator has created a system account for you with the role: ${validatedData.role}.\n\nLogin URL: ${loginUrl}\nEmail: ${validatedData.email}\nTemporary Password: ${validatedData.password}\n\nCRITICAL: Please log in immediately and change your password from the Security Settings page.`,
     });

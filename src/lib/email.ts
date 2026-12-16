@@ -32,11 +32,11 @@ export async function sendOfficialNotification(payload: NotificationPayload) {
     });
 
     // 3. Construct the dynamic HTML Email Template
-    const systemName = settings.siteName || 'ClippingBD Digital Solutions';
+    const systemName = settings.siteName || 'CoderNestHQ Digital Solutions';
     const logoUrl = settings.logoUrl || 'https://via.placeholder.com/150x50?text=System+Logo';
     const primaryColor = settings.brandColor || '#3B82F6';
     const secondaryColor = settings.secondaryColor || '#00F2FE';
-    const supportEmail = settings.supportEmail || settings.primaryEmail || 'support@codernest.agency';
+    const supportEmail = settings.supportEmail || settings.primaryEmail || 'support@codernesthq.online';
 
     // Format Data Summary if provided
     let dataSummaryHtml = '';

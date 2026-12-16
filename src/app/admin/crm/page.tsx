@@ -4,7 +4,7 @@
  * Admin CRM & Pipeline Dashboard
  * File: src/app/admin/crm/page.tsx
  *
- * Unified CRM and Cold Outreach command center for ClippingBD:
+ * Unified CRM and Cold Outreach command center for CoderNestHQ:
  * - Interactive Kanban board pipeline (New → Contacted → Proposal → Converted → Closed)
  * - "Quick Lead & Direct Outreach Dispatcher" for immediate LinkedIn / job board outreach via QStash & SMTP
  * - Instant state synchronization without page reloads

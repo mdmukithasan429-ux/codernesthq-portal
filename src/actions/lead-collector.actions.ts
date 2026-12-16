@@ -9,9 +9,10 @@ import { normalizeLeadData, RawLeadData, LeadValidationError } from '@/lib/lead-
 function isProxyEmail(email: string): boolean {
   const lower = email.toLowerCase();
   return (
-    lower.endsWith('@codernest.lead') ||
-    lower.includes('prospect_')       ||
-    lower.includes('@example.com')    ||
+    lower.endsWith('@codernesthq.lead') ||
+    lower.endsWith('@codernest.lead')   ||
+    lower.includes('prospect_')         ||
+    lower.includes('@example.com')      ||
     lower.startsWith('mock_')
   );
 }
@@ -76,7 +77,7 @@ export async function saveScrapedLead(rawLeadData: RawLeadData) {
       return { success: false, error: error.message };
     }
 
-    return { success: false, error: error.message || 'Failed to sync lead into ClippingBD CRM.' };
+    return { success: false, error: error.message || 'Failed to sync lead into CoderNestHQ CRM.' };
   }
 }
 
@@ -85,6 +86,7 @@ export async function getRecentLeads(limit: number = 5) {
     const leads = await prisma.lead.findMany({
       where: {
         NOT: [
+          { email: { endsWith: '@codernesthq.lead' } },
           { email: { endsWith: '@codernest.lead' } },
           { email: { contains: 'prospect_' } }
         ]

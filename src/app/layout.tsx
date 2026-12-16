@@ -22,18 +22,43 @@ const outfit = Outfit({ subsets: ["latin"], variable: '--font-outfit', display: 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getCachedSystemSettings();
 
-  const siteName = data?.siteName || "ClippingBD";
-  const title = data?.siteTitle ? `${siteName} | ${data.siteTitle}` : "ClippingBD - Precision Clipping Path & Photo Editing";
+  const siteName = data?.siteName || "CoderNestHQ";
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernesthq.online";
+  const title = data?.siteTitle ? `${siteName} | ${data.siteTitle}` : `${siteName} | B2B Tech Agency & Image Processing SaaS`;
 
   return {
     title,
-    description: "Top-rated image editing, clipping path, and background removal services for e-commerce, photographers, and agencies. High quality, 24-hour turnaround. Get a free quote!",
-    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://clippingbd.com"),
+    description: "Elite B2B software agency and AI-powered image processing SaaS. Web development, SaaS builds, creative image studio, and client portal.",
+    metadataBase: new URL(siteUrl),
     icons: data?.faviconUrl ? { icon: data.faviconUrl } : undefined,
+    manifest: '/manifest.json',
+    themeColor: data?.brandColor || '#3B82F6',
     openGraph: {
       title,
-      description: "Top-rated image editing, clipping path, and background removal services for e-commerce, photographers, and agencies. High quality, 24-hour turnaround. Get a free quote!",
+      description: "Elite software agency + AI image studio. Build faster, look better.",
       type: "website",
+      url: siteUrl,
+      siteName,
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: "Elite software agency + AI image studio. Build faster, look better.",
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    alternates: {
+      canonical: siteUrl,
     },
   };
 }
@@ -50,9 +75,16 @@ export default async function RootLayout({
   const impactTagScript = sanitizeCustomMarkup(data?.impactTagScript);
 
 
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernesthq.online";
+
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning style={{ '--primary': primaryColor, '--secondary': secondaryColor } as React.CSSProperties}>
       <head>
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
+        <meta name="theme-color" content={data?.brandColor || '#3B82F6'} />
         {customHeaderScripts && (
           <script dangerouslySetInnerHTML={{ __html: customHeaderScripts }} />
         )}
@@ -65,22 +97,20 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: data?.siteName || "ClippingBD",
-              url: process.env.NEXT_PUBLIC_APP_URL || "https://clippingbd.com",
-              logo: data?.logoUrl || undefined,
+              name: data?.siteName || "CoderNestHQ",
+              url: siteUrl,
+              logo: data?.logoUrl || `${siteUrl}/icons/icon-512x512.png`,
               contactPoint: data?.primaryEmail ? {
                 "@type": "ContactPoint",
                 email: data.primaryEmail,
-                contactType: "customer service"
+                contactType: "customer service",
+                availableLanguage: "English"
               } : undefined
             })
           }}
         />
       </head>
       <body>
-        {/* Mukit AI Global Chatbot Placeholder */}
-        <div id="mukit-ai-placeholder"></div>
-
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {/* AuthProvider wraps everything — provides auth state to all client components */}
           <AuthProvider>

@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   const state = crypto.randomBytes(16).toString('hex');
   
   // Hardcoded callback URL as requested
-  const redirectUri = 'https://codernest.cloud/api/auth/callback/upwork';
+  const redirectUri = `${(process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online').replace(/\/$/, '')}/api/auth/callback/upwork`;
   
   // Upwork authorization URL
   const authUrl = new URL('https://www.upwork.com/ab/account-security/oauth2/authorize');

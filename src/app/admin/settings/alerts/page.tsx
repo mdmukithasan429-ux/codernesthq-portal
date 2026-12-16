@@ -9,7 +9,7 @@ import { Bell, ArrowLeft, Shield } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Multi-Channel Alert Gateway | ClippingBD Admin',
+  title: 'Multi-Channel Alert Gateway | CoderNestHQ Admin',
   description: 'Manage SMS, WhatsApp, and Telegram alert channels verified via secure 6-digit SMS OTP.',
 };
 

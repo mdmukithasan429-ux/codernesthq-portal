@@ -5,8 +5,9 @@ import { Mail, MapPin } from 'lucide-react'
 import ContactForm from '@/components/marketing/ContactForm'
 
 export default function ContactClient({ settings }: { settings: any }) {
-  const address = settings?.address || 'San Francisco, CA\nGlobal Remote Team';
-  const email = settings?.primaryEmail || 'hello@codernest.agency';
+  const address = settings?.address || 'Bangladesh\nServing US & EU Global Markets';
+  const email = settings?.primaryEmail || 'contact@codernesthq.online';
+  const phone = settings?.phone || '+880 1302522870';
 
   return (
     <main className="relative min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-50 overflow-hidden pt-28 pb-24 transition-colors duration-300">
@@ -52,7 +53,7 @@ export default function ContactClient({ settings }: { settings: any }) {
                   </div>
                   <div>
                     <h4 className="text-lg font-semibold text-slate-900 dark:text-slate-200">Email Us</h4>
-                    <p className="text-slate-600 dark:text-slate-400">admin@codernest.cloud</p>
+                    <p className="text-slate-600 dark:text-slate-400">{email}</p>
                   </div>
                 </div>
                 
@@ -64,7 +65,7 @@ export default function ContactClient({ settings }: { settings: any }) {
                   </div>
                   <div>
                     <h4 className="text-lg font-semibold text-slate-900 dark:text-slate-200">Call Us</h4>
-                    <p className="text-slate-600 dark:text-slate-400">+880 1302522870</p>
+                    <p className="text-slate-600 dark:text-slate-400">{phone}</p>
                   </div>
                 </div>
 

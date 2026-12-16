@@ -328,7 +328,7 @@ export default function PhotoServicesAdminPage() {
             </span>
           </div>
           <p className="text-slate-400 text-sm mt-1">
-            Manage ClippingBD-inspired photo editing services, features, and interactive Before/After sliders.
+            Manage CoderNestHQ photo editing services, features, and interactive Before/After sliders.
           </p>
         </div>
 

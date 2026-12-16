@@ -164,7 +164,7 @@ export default function ImagePricingPage() {
 
           </div>
 
-          {/* Database-Driven Dynamic Pricing Plans (ClippingBD Engine) */}
+          {/* Database-Driven Dynamic Pricing Plans (CoderNestHQ Engine) */}
           <div className="mt-20 pt-10 border-t border-zinc-900">
             <PricingPlans
               title="Standard Market Photo Retouching Rates"

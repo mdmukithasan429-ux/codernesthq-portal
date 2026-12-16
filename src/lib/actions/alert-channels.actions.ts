@@ -153,7 +153,7 @@ export async function requestChannelOtp({
 
     // 1. Direct Telegram OTP Dispatch
     if (platform === 'TELEGRAM') {
-      const tgOtpText = `🔐 <b>ClippingBD Admin Verification</b>:\nYour code is <code>${otp}</code>. Valid for 5 minutes.`;
+      const tgOtpText = `🔐 <b>CoderNestHQ Admin Verification</b>:\nYour code is <code>${otp}</code>. Valid for 5 minutes.`;
       const tgRes = await sendTelegramMessage({
         chatId: cleanIdentifier,
         text: tgOtpText,
@@ -167,13 +167,13 @@ export async function requestChannelOtp({
         if (digitsOnly.length >= 8) {
           await sendSms({
             to: cleanIdentifier,
-            message: `Your ClippingBD Telegram verification code is: ${otp}. Valid for 5 minutes.`,
+            message: `Your CoderNestHQ Telegram verification code is: ${otp}. Valid for 5 minutes.`,
           });
         }
       }
     } else {
       // 2. Dispatch OTP via SMS for SMS and WhatsApp verification
-      const smsMessage = `Your ClippingBD verification code is: ${otp}. Valid for 5 minutes.`;
+      const smsMessage = `Your CoderNestHQ verification code is: ${otp}. Valid for 5 minutes.`;
       const smsResult = await sendSms({
         to: cleanIdentifier,
         message: smsMessage,
@@ -265,7 +265,7 @@ export async function quickConnectChannel({
 
     // Send immediate welcome test alert
     try {
-      const welcomeMsg = `🎉 ClippingBD Alert Gateway: Channel ${channel.label || channel.identifier} (${platform}) has been successfully connected and activated by Super Admin!`;
+      const welcomeMsg = `🎉 CoderNestHQ Alert Gateway: Channel ${channel.label || channel.identifier} (${platform}) has been successfully connected and activated by Super Admin!`;
       if (platform === 'SMS') {
         await sendSms({ to: cleanIdentifier, message: welcomeMsg });
       } else if (platform === 'WHATSAPP') {
@@ -369,7 +369,7 @@ export async function verifyChannelOtp({
     });
 
     // Send a welcome test alert to the verified channel
-    const welcomeMsg = `🎉 Welcome to ClippingBD Alerts! This channel (${channel.label || channel.identifier}) is now verified and active for real-time system notifications.`;
+    const welcomeMsg = `🎉 Welcome to CoderNestHQ Alerts! This channel (${channel.label || channel.identifier}) is now verified and active for real-time system notifications.`;
 
     try {
       if (channel.platform === 'SMS') {
@@ -468,7 +468,7 @@ export async function dispatchTestAlert(customMessage?: string) {
 
     const summary = await dispatchAdminAlert({
       title: 'Manual Test Broadcast',
-      message: customMessage || 'This is a test notification from your ClippingBD Multi-Channel Alert Gateway. All active verification pipelines are running at 100% capacity.',
+      message: customMessage || 'This is a test notification from your CoderNestHQ Multi-Channel Alert Gateway. All active verification pipelines are running at 100% capacity.',
       data: {
         Timestamp: new Date().toLocaleString(),
         Environment: process.env.NODE_ENV || 'production',

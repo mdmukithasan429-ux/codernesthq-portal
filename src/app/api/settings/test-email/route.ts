@@ -34,7 +34,7 @@ export async function POST(req: Request) {
       <div style="font-family: sans-serif; padding: 20px; color: #333;">
         <h2 style="color: #3b82f6;">SMTP Test Successful 🎉</h2>
         <p>Hello!</p>
-        <p>This is a test email sent from your ClippingBD Admin Dashboard.</p>
+        <p>This is a test email sent from your CoderNestHQ Admin Dashboard.</p>
         <p>If you are receiving this, your SMTP configuration is working correctly.</p>
         <hr style="border: 0; border-top: 1px solid #eaeaea; margin: 20px 0;" />
         <p style="font-size: 12px; color: #888;">This message was generated automatically. Please do not reply.</p>
@@ -42,9 +42,9 @@ export async function POST(req: Request) {
     `;
 
     const info = await transporter.sendMail({
-      from: `"ClippingBD System" <${user}>`,
+      from: `"CoderNestHQ System" <${user}>`,
       to: testEmailTo,
-      subject: 'SMTP Connection Test - ClippingBD',
+      subject: 'SMTP Connection Test - CoderNestHQ',
       html: htmlContent,
     });
 

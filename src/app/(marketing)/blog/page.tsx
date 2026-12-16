@@ -3,17 +3,19 @@ import { formatDate } from "@/lib/utils";
 import { ArrowRight, Search } from "lucide-react";
 import Link from "next/link";
 import { PromotionAd } from "@/components/marketing/PromotionAd";
+import { sanitizeRichHtml } from "@/lib/utils";
+import type { BlogPost } from "@/types";
 
 export const metadata = {
-    title: "Blog | ClippingBD",
-    description: "Insights on web development, SaaS, and AI from the ClippingBD team.",
+    title: "Blog | CoderNestHQ",
+    description: "Insights on web development, SaaS, and AI from the CoderNestHQ team.",
 };
 
 // Incremental Static Regeneration (ISR) - Cache on global Edge CDN for 24h (stale-while-revalidate)
 export const revalidate = 86400;
 
 export default async function BlogPage() {
-    const posts = await getCachedAllBlogs();
+    const posts: BlogPost[] = await getCachedAllBlogs();
 
     return (
         <div className="pt-32 pb-24">
@@ -36,7 +38,7 @@ export default async function BlogPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
                     {posts && posts.length > 0 ? (
-                        posts.map((post: any, index) => (
+                        posts.map((post: BlogPost, index) => (
                             <Link
                                 href={`/blog/${post.slug}`}
                                 key={index}
@@ -63,7 +65,7 @@ export default async function BlogPage() {
                                     </h2>
                                     <div className="text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
                                         {/* Since content is HTML, we might need a utility to strip tags, but line-clamp will handle text overflow visually */}
-                                        <span dangerouslySetInnerHTML={{ __html: post.content.substring(0, 200) }} />...
+                                        <span dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(post.content.substring(0, 200)) }} />...
                                     </div>
                                     <div className="flex items-center gap-2 text-blue-500 font-bold group-hover:gap-4 transition-all pt-2">
                                         Read Article <ArrowRight className="w-5 h-5" />

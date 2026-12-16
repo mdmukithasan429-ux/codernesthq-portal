@@ -7,7 +7,7 @@ import { MessageCircle, X, Send, Loader2, Sparkles } from "lucide-react";
 export default function AIChatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<{ role: 'user' | 'assistant', content: string }[]>([
-        { role: 'assistant', content: "Hi! I'm ClippingBD AI. How can I help you today?" }
+        { role: 'assistant', content: "Hi! I'm CoderNestHQ AI. How can I help you today?" }
     ]);
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(false);
@@ -92,7 +92,7 @@ export default function AIChatbot() {
                         <div className="p-6 bg-blue-600 flex items-center justify-between">
                             <div className="flex items-center gap-3 text-white">
                                 <Sparkles className="w-5 h-5" />
-                                <h4 className="font-bold">ClippingBD AI</h4>
+                                <h4 className="font-bold">CoderNestHQ AI</h4>
                             </div>
                             <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white">
                                 <X className="w-6 h-6" />

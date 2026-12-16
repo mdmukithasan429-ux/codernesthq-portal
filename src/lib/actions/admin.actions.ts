@@ -1,6 +1,7 @@
 'use server';
 
 import { prisma } from '@/lib/prisma';
+import type { Prisma } from '@prisma/client';
 import { revalidatePath } from 'next/cache';
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
@@ -64,7 +65,14 @@ export async function deleteEmailTemplate(id: string) {
   }
 }
 
-export async function testSmtpConnection(smtpConfig: any) {
+interface SmtpConfig {
+  host: string;
+  port: string | number;
+  user: string;
+  password: string;
+}
+
+export async function testSmtpConnection(smtpConfig: SmtpConfig) {
   const session = await getServerSession(authOptions);
   if (!session?.user) return { success: false, error: 'Unauthorized.' };
   if (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'EMPLOYEE') {
@@ -76,8 +84,8 @@ export async function testSmtpConnection(smtpConfig: any) {
     
     const transporter = nodemailer.createTransport({
       host: smtpConfig.host,
-      port: parseInt(smtpConfig.port, 10),
-      secure: parseInt(smtpConfig.port, 10) === 465,
+      port: parseInt(String(smtpConfig.port), 10),
+      secure: parseInt(String(smtpConfig.port), 10) === 465,
       auth: {
         user: smtpConfig.user,
         pass: smtpConfig.password,
@@ -90,7 +98,7 @@ export async function testSmtpConnection(smtpConfig: any) {
     await transporter.sendMail({
       from: smtpConfig.user,
       to: session.user.email as string,
-      subject: 'ClippingBD SMTP Test Successful',
+      subject: 'CoderNestHQ SMTP Test Successful',
       text: 'If you are receiving this, your SMTP configuration is working perfectly!',
       html: '<p>If you are receiving this, your <strong>SMTP configuration</strong> is working perfectly!</p>',
     });
@@ -198,7 +206,13 @@ export async function markInvoicePaid(id: string) {
   }
 }
 
-export async function saveBlogPost(data: any) {
+interface BlogPostData {
+  title: string;
+  slug: string;
+  content: string;
+}
+
+export async function saveBlogPost(data: BlogPostData) {
   const session = await getServerSession(authOptions);
   if (!session?.user || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'EMPLOYEE')) return { success: false, error: 'Unauthorized.' };
 
@@ -238,14 +252,20 @@ export async function updateProjectStatus(id: string, status: string) {
   }
 }
 
-export async function updateProjectMilestones(id: string, milestones: any) {
+interface MilestoneData {
+  title: string;
+  percentComplete: number;
+  done: boolean;
+}
+
+export async function updateProjectMilestones(id: string, milestones: MilestoneData[]) {
   const session = await getServerSession(authOptions);
   if (!session?.user || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'EMPLOYEE')) return { success: false, error: 'Unauthorized.' };
 
   try {
     await prisma.project.update({
       where: { id },
-      data: { milestones }
+      data: { milestones: milestones as unknown as Prisma.InputJsonValue }
     });
 
     revalidatePath('/admin/projects');

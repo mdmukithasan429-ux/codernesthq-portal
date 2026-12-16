@@ -16,19 +16,23 @@ export const authOptions: AuthOptions = {
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "admin@codernest.cloud" },
+        email: { label: "Email", type: "email", placeholder: "admin@codernesthq.online" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) {
           throw new Error("Invalid credentials");
         }
-        
-        if (credentials.email === "demo@codernest.cloud" && credentials.password === "demo123") {
+
+        // Demo credentials removed for security - use environment variable if needed
+        const demoEmail = process.env.DEMO_USER_EMAIL;
+        const demoPassword = process.env.DEMO_USER_PASSWORD;
+
+        if (demoEmail && demoPassword && credentials.email === demoEmail && credentials.password === demoPassword) {
           return {
             id: "demo-viewer-id",
             name: "Demo User",
-            email: "demo@codernest.cloud",
+            email: demoEmail,
             role: "DEMO_VIEWER",
           } as any;
         }

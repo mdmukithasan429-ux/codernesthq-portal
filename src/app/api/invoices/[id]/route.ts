@@ -40,7 +40,7 @@ export async function GET(
     const htmlContent = invoice.invoiceHtml || generateInvoiceHtml({
       invoiceNumber: invoice.invoiceNumber || `CN-${invoice.id.slice(-6)}`,
       clientName: invoice.clientName || 'Valued Client',
-      clientEmail: invoice.clientEmail || 'billing@codernest.agency',
+      clientEmail: invoice.clientEmail || 'billing@codernesthq.online',
       clientPhone: invoice.clientPhone,
       clientAddress: invoice.clientAddress,
       clientType: invoice.clientType,
@@ -51,7 +51,7 @@ export async function GET(
       stripeSessionId: invoice.stripeSessionId,
       items: (invoice.items as any) || [
         {
-          name: invoice.description || 'ClippingBD Software Engineering Package',
+          name: invoice.description || 'CoderNestHQ Software Engineering Package',
           unitPrice: invoice.amount,
           total: invoice.amount,
           quantity: 1,

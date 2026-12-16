@@ -1,8 +1,32 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { triggerOnboardingWorkflow } from '@/lib/workflow';
+import { checkRateLimit, getClientIp } from '@/lib/ratelimit';
+import { NextRequest } from 'next/server';
 
 export async function POST(request: Request) {
+  // Check rate limiting
+  const req = request as NextRequest;
+  const rateLimitResult = await checkRateLimit(req);
+
+  if (!rateLimitResult.success) {
+    return NextResponse.json(
+      {
+        error: 'Too many requests. Please try again later.',
+        retryAfter: Math.ceil((rateLimitResult.reset - Date.now()) / 1000)
+      },
+      {
+        status: 429,
+        headers: {
+          'Retry-After': Math.ceil((rateLimitResult.reset - Date.now()) / 1000).toString(),
+          'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+          'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+          'X-RateLimit-Reset': rateLimitResult.reset.toString(),
+        }
+      }
+    );
+  }
+
   try {
     // 1. Verify API Key
     const authHeader = request.headers.get('authorization');
@@ -21,20 +45,37 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { name, email, serviceRequested, message, source, company, budget } = body;
 
+    // 3. Validation
     if (!name || !email) {
       return NextResponse.json({ error: 'Name and email are required.' }, { status: 400 });
     }
 
-    // 3. Insert Lead
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ error: 'Invalid email format.' }, { status: 400 });
+    }
+
+    // Name length validation
+    if (name.length > 100) {
+      return NextResponse.json({ error: 'Name is too long.' }, { status: 400 });
+    }
+
+    // Message length validation
+    if (message && message.length > 5000) {
+      return NextResponse.json({ error: 'Message is too long.' }, { status: 400 });
+    }
+
+    // 4. Insert Lead
     const newLead = await prisma.lead.create({
       data: {
-        name,
-        email,
-        company: company || null,
-        message: message || null,
-        budget: budget || null,
-        serviceRequested: serviceRequested || null,
-        source: source || 'Main B2B Agency',
+        name: name.trim(),
+        email: email.toLowerCase().trim(),
+        company: company?.trim() || null,
+        message: message?.trim() || null,
+        budget: budget?.trim() || null,
+        serviceRequested: serviceRequested?.trim() || null,
+        source: source?.trim() || 'Main B2B Agency',
       },
     });
 

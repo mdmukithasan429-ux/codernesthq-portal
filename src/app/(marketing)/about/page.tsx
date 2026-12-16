@@ -2,30 +2,77 @@ import { Metadata } from 'next';
 import { ExternalLink, Code2, Users, Rocket, Target } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
+import Script from 'next/script';
 import { getCachedSystemSettings, getCachedTeamMembers } from '@/lib/cache/cached-queries';
+import type { TeamMember } from '@/types';
 
 export const metadata: Metadata = {
-  title: 'About Us & The Founder | ClippingBD',
-  description: 'Learn about ClippingBD, our agency history, and meet our founder. We build elite B2B software solutions with cutting-edge tech stacks.',
+  title: 'About Us & The Founder | CoderNestHQ',
+  description: 'Learn about CoderNestHQ, our agency history, and meet our founder. We build elite B2B software solutions with cutting-edge tech stacks.',
   openGraph: {
-    title: 'About Us | ClippingBD',
-    description: 'Learn about ClippingBD and meet our founder.',
+    title: 'About Us | CoderNestHQ',
+    description: 'Learn about CoderNestHQ and meet our founder.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us | ClippingBD',
-    description: 'Learn about ClippingBD and meet our founder.',
+    title: 'About Us | CoderNestHQ',
+    description: 'Learn about CoderNestHQ and meet our founder.',
   }
 };
 
 // Incremental Static Regeneration (ISR) - Cache on global Edge CDN for 24h (stale-while-revalidate)
 export const revalidate = 86400;
 
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernesthq.online";
+
+// Organization JSON-LD structured data for Google rich results
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "CoderNestHQ",
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.ico`,
+  description: "Elite B2B software engineering and digital media production agency. We build high-performance scalable web applications, robust e-commerce solutions, and premium digital branding.",
+  foundingDate: "2023",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "BD",
+    addressRegion: "Bangladesh"
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+880-1302522870",
+    contactType: "customer service",
+    availableLanguage: "English",
+    areaServed: "Worldwide"
+  },
+  knowsAbout: [
+    "Software Development",
+    "SaaS Architecture",
+    "AI Integration",
+    "Image Processing",
+    "Next.js",
+    "TypeScript",
+    "Full-Stack Development"
+  ],
+  employee: [
+    {
+      "@type": "Person",
+      name: "MD Mukit Hasan",
+      jobTitle: "Founder & Lead Engineer",
+      worksFor: {
+        "@type": "Organization",
+        name: "CoderNestHQ"
+      }
+    }
+  ]
+};
+
 export default async function AboutPage() {
   // Safe fetching from DB
   let stats = { foundedYear: '2023', totalClients: 50, totalProjects: 120 };
-  let teamMembers: any[] = [];
+  let teamMembers: TeamMember[] = [];
 
   try {
     const [settingsRes, teamRes] = await Promise.all([
@@ -49,6 +96,12 @@ export default async function AboutPage() {
 
   return (
     <main className="relative min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-50 overflow-hidden pt-32 pb-24 transition-colors duration-300">
+      {/* Organization JSON-LD structured data for Google rich results */}
+      <Script
+        id="organization-json-ld-about"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       {/* Background ambient glows */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-[#3B82F6]/10 to-transparent blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-[#00F2FE]/10 to-transparent blur-[120px] pointer-events-none -z-10" />
@@ -61,7 +114,7 @@ export default async function AboutPage() {
             Building the <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#00F2FE] to-[#3B82F6]">Digital Future</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            ClippingBD is an elite B2B software engineering and digital media production agency. We focus on delivering high-performance scalable web applications, robust e-commerce solutions, and premium digital branding.
+            CoderNestHQ is an elite B2B software engineering and digital media production agency. We focus on delivering high-performance scalable web applications, robust e-commerce solutions, and premium digital branding.
           </p>
           <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
             Led by our founder and Lead Engineer, MD Mukit Hasan, we are physically headquartered in Bangladesh while servicing a global enterprise client base across the US and EU markets.
@@ -95,7 +148,7 @@ export default async function AboutPage() {
               Our Leadership & Team
             </div>
             <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-              The Minds Behind ClippingBD
+              The Minds Behind CoderNestHQ
             </h2>
             <p className="text-slate-600 dark:text-slate-400 text-lg">
               We are a team of passionate engineers, designers, and strategists dedicated to crafting exceptional digital experiences.

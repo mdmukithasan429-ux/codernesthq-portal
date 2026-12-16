@@ -1,6 +1,7 @@
 import { getDynamicPageBySlug } from '@/lib/actions/pages.actions';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import { sanitizeRichHtml } from '@/lib/utils';
 
 // Incremental Static Regeneration (ISR) - Cache on global Edge CDN for 24h (stale-while-revalidate)
 export const revalidate = 86400;
@@ -29,7 +30,7 @@ export default async function DynamicCatchAllPage({ params }: { params: Promise<
     notFound();
   }
   const res = await getDynamicPageBySlug(slug);
-  
+
   // Return 404 if page doesn't exist or isn't published
   if (!res.success || !res.data || !res.data.isPublished) {
     notFound();
@@ -37,18 +38,23 @@ export default async function DynamicCatchAllPage({ params }: { params: Promise<
 
   const { htmlContent, cssContent, jsContent } = res.data;
 
+  // Sanitize admin-controlled content to prevent XSS
+  const sanitizedHtml = htmlContent ? sanitizeRichHtml(htmlContent) : '';
+  // Note: CSS and JS are admin-controlled but we should be cautious
+  // In production, consider using a stricter CSP and avoiding inline scripts/styles
+
   return (
     <>
       {cssContent && (
         <style dangerouslySetInnerHTML={{ __html: cssContent }} />
       )}
-      
-      {/* 
+
+      {/*
         Warning: dangerouslySetInnerHTML is required here to render the raw HTML.
-        Because this is an admin-controlled CMS, we trust the input. 
+        Content is sanitized to prevent XSS attacks.
       */}
-      {htmlContent && (
-        <div className="prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: htmlContent }} />
+      {sanitizedHtml && (
+        <div className="prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
       )}
 
       {jsContent && (

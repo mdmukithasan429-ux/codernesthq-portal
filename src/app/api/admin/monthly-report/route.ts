@@ -61,7 +61,7 @@ export async function GET() {
     
     // Try to find Homepage and top Blog views from sorted array
     sortedPages.forEach(([url, count]) => {
-      if (url === '/' || url === 'http://localhost:3000/' || url === 'https://codernest.cloud/') {
+      if (url === '/' || url === 'http://localhost:3000/' || url === 'https://codernesthq.online/') {
         homeViews += count;
       } else if (url.includes('/blog') && count > blogViews) {
         blogViews = count;
@@ -90,7 +90,7 @@ export async function GET() {
     // Formatting the exact string requested
     const reportString = `Hello everyone 👋
 
-${monthName} ${year} website performance summary for ClippingBD — all numbers from our own trackers (CMS stats, live chat, forms), reported separately.
+${monthName} ${year} website performance summary for CoderNestHQ — all numbers from our own trackers (CMS stats, live chat, forms), reported separately.
 
 📊 Traffic (CMS): ${totalVisitors} visitors · ${totalPageviews} pageviews · avg ${avgTime}s per visit
 📈 Engagement: ${totalVisitors} sessions · ${activeUsers} active users
@@ -100,12 +100,12 @@ ${monthName} ${year} website performance summary for ClippingBD — all numbers 
 🏆 Top pages:
 • Homepage — ${homeViews} views
 • Top Blog — ${blogViews} views
-${sortedPages.filter(p => !p[0].includes('localhost') && p[0] !== '/').slice(0, 2).map(p => `• ${p[0].replace('https://codernest.cloud', '')} — ${p[1]} views`).join('\\n')}
+${sortedPages.filter(p => !p[0].includes('localhost') && p[0] !== '/').slice(0, 2).map(p => `• ${p[0].replace('https://codernesthq.online', '')} — ${p[1]} views`).join('\\n')}
 
 📝 Forms: ${totalLeads} submissions
 🔗 Tracking URLs: ${trackingHits} hits recorded
 
-— ClippingBD AI Agent`;
+— CoderNestHQ AI Agent`;
 
     return NextResponse.json({ success: true, report: reportString });
 

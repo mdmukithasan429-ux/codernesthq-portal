@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Rocket } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,10 @@ export default function Navbar() {
     const pathname = usePathname();
     const router = useRouter();
     const { appUser, loading, logOut } = useAuth();
+    const mobileMenuRef = useRef<HTMLDivElement>(null);
+    const lastFocusedRef = useRef<HTMLElement | null>(null);
 
+    // Handle scroll effect
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
@@ -36,10 +39,59 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Focus management for mobile menu
+    useEffect(() => {
+        if (isOpen) {
+            lastFocusedRef.current = document.activeElement as HTMLElement;
+            // Focus first focusable element in mobile menu
+            setTimeout(() => {
+                mobileMenuRef.current?.querySelector<HTMLElement>('a, button')?.focus();
+            }, 0);
+        } else if (lastFocusedRef.current) {
+            lastFocusedRef.current.focus();
+        }
+    }, [isOpen]);
+
+    // Trap focus in mobile menu
+    const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+        if (!isOpen || e.key !== 'Tab') return;
+
+        const focusableElements = mobileMenuRef.current?.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+
+        if (!focusableElements || focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey && document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+        }
+    }, [isOpen]);
+
+    // Close mobile menu on Escape key
+    const handleEscape = useCallback((e: KeyboardEvent) => {
+        if (e.key === 'Escape' && isOpen) {
+            setIsOpen(false);
+        }
+    }, [isOpen]);
+
+    useEffect(() => {
+        document.addEventListener('keydown', handleEscape);
+        return () => document.removeEventListener('keydown', handleEscape);
+    }, [handleEscape]);
+
     const handleSignOut = async () => {
         await logOut();
         toast.success('Successfully logged out');
     };
+
+    const toggleMenu = () => setIsOpen(prev => !prev);
 
     return (
         <nav
@@ -47,26 +99,30 @@ export default function Navbar() {
                 "sticky top-0 z-[100] w-full bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-all duration-300",
                 scrolled ? "py-3 shadow-sm" : "py-5"
             )}
+            role="navigation"
+            aria-label="Main navigation"
         >
             <div className="container mx-auto px-4 md:px-6">
                 <div className="flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-2 group">
-                        <div className="p-2 bg-blue-600 rounded-lg group-hover:rotate-12 transition-transform">
+                    <Link href="/" className="flex items-center gap-2 group" aria-label="CoderNestHQ Home">
+                        <div className="p-2 bg-blue-600 rounded-lg group-hover:rotate-12 transition-transform" aria-hidden="true">
                             <Rocket className="w-5 h-5 text-white" />
                         </div>
                         <span className="text-xl font-bold tracking-tighter text-foreground">
-                            Clipping<span className="text-primary">BD</span>
+                            CoderNest<span className="text-primary">HQ</span>
                         </span>
                     </Link>
 
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-8">
+                    <div className="hidden md:flex items-center gap-8" role="menubar">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
+                                role="menuitem"
+                                aria-current={pathname === link.href ? 'page' : undefined}
                                 className={cn(
-                                    "text-sm font-medium transition-colors hover:text-blue-500",
+                                    "text-sm font-medium transition-colors hover:text-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md",
                                     pathname === link.href ? "text-blue-500" : "text-slate-600 dark:text-slate-400"
                                 )}
                             >
@@ -75,19 +131,19 @@ export default function Navbar() {
                         ))}
                         <div className="flex items-center gap-4">
                             <ThemeToggle />
-                            
+
                             {!loading && (
                                 appUser ? (
                                     <div className="flex items-center gap-3">
                                         <Link
                                             href={(appUser.role === 'SUPER_ADMIN' || appUser.role === 'EMPLOYEE') ? '/admin' : '/dashboard'}
-                                            className="px-5 py-2 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
+                                            className="px-5 py-2 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                                         >
                                             Dashboard
                                         </Link>
                                         <button
                                             onClick={handleSignOut}
-                                            className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                                            className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 rounded-md px-2 py-1"
                                         >
                                             Sign Out
                                         </button>
@@ -95,7 +151,7 @@ export default function Navbar() {
                                 ) : (
                                     <Link
                                         href="/auth/login"
-                                        className="px-5 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black text-sm font-semibold hover:opacity-90 transition-opacity"
+                                        className="px-5 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
                                     >
                                         Sign In
                                     </Link>
@@ -108,10 +164,14 @@ export default function Navbar() {
                     <div className="md:hidden flex items-center gap-4">
                         <ThemeToggle />
                         <button
-                            className="text-slate-600 dark:text-slate-300"
-                            onClick={() => setIsOpen(!isOpen)}
+                            type="button"
+                            className="text-slate-600 dark:text-slate-300 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                            onClick={toggleMenu}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
+                            aria-label={isOpen ? 'Close menu' : 'Open menu'}
                         >
-                            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                            {isOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
                         </button>
                     </div>
                 </div>
@@ -120,15 +180,21 @@ export default function Navbar() {
             {/* Mobile Nav */}
             {isOpen && (
                 <motion.div
+                    ref={mobileMenuRef}
+                    id="mobile-menu"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
+                    onKeyDown={handleKeyDown}
                     className="md:hidden glass absolute top-full left-0 w-full border-b border-slate-200 dark:border-white/10 py-6 px-4 space-y-4 shadow-xl dark:shadow-none"
+                    role="menu"
+                    aria-orientation="vertical"
                 >
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="block text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-blue-500 transition-colors"
+                            role="menuitem"
+                            className="block text-lg font-medium text-slate-700 dark:text-slate-300 hover:text-blue-500 transition-colors py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md -mx-4 px-4"
                             onClick={() => setIsOpen(false)}
                         >
                             {link.name}
@@ -139,14 +205,15 @@ export default function Navbar() {
                             <div className="space-y-3 pt-2">
                                 <Link
                                     href={(appUser.role === 'SUPER_ADMIN' || appUser.role === 'EMPLOYEE') ? '/admin' : '/dashboard'}
-                                    className="block w-full py-3 rounded-xl bg-blue-600 text-white text-center font-bold"
+                                    role="menuitem"
+                                    className="block w-full py-3 rounded-xl bg-blue-600 text-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                                     onClick={() => setIsOpen(false)}
                                 >
                                     Dashboard
                                 </Link>
                                 <button
                                     onClick={() => { handleSignOut(); setIsOpen(false); }}
-                                    className="block w-full py-3 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white text-center font-bold"
+                                    className="block w-full py-3 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
                                 >
                                     Sign Out
                                 </button>
@@ -154,7 +221,8 @@ export default function Navbar() {
                         ) : (
                             <Link
                                 href="/auth/login"
-                                className="block w-full py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-black text-center font-bold mt-2"
+                                role="menuitem"
+                                className="block w-full py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-black text-center font-bold mt-2 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
                                 onClick={() => setIsOpen(false)}
                             >
                                 Get Started

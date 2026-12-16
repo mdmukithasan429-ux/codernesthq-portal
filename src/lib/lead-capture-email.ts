@@ -8,13 +8,14 @@ const TRANSPARENT_PIXEL =
   '<img src="PIXEL_URL" width="1" height="1" alt="" style="display:none;width:1px;height:1px;border:0;" />';
 
 function getAppBaseUrl(): string {
-  const url = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'https://codernest.agency';
+  const url = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'https://codernesthq.online';
   return url.replace(/\/$/, '');
 }
 
 function isProxyEmail(email: string): boolean {
   const lower = email.toLowerCase();
   return (
+    lower.endsWith('@codernesthq.lead') ||
     lower.endsWith('@codernest.lead') ||
     lower.includes('prospect_') ||
     lower.includes('@example.com') ||
@@ -53,7 +54,7 @@ export async function sendTrackedLeadCaptureEmail(
     campaign = await prisma.campaign.create({
       data: {
         name: 'Live Traffic Lead Capture',
-        subject: 'ClippingBD — Next-Gen B2B Product Engineering',
+        subject: 'CoderNestHQ — Next-Gen B2B Product Engineering',
         totalSent: 0,
       },
     });
@@ -91,13 +92,13 @@ export async function sendTrackedLeadCaptureEmail(
     <html lang="en">
     <head>
       <meta charset="UTF-8">
-      <title>ClippingBD Inquiry</title>
+      <title>CoderNestHQ Inquiry</title>
     </head>
     <body style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
       <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:24px auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);">
         <tr>
           <td style="padding:28px 36px;background:#0f172a;color:#ffffff;">
-            <strong style="font-size:20px;letter-spacing:-0.5px;">ClippingBD</strong>
+            <strong style="font-size:20px;letter-spacing:-0.5px;">CoderNestHQ</strong>
             <span style="font-size:12px;color:#94a3b8;margin-left:8px;font-weight:500;">B2B Software Agency</span>
           </td>
         </tr>
@@ -107,10 +108,10 @@ export async function sendTrackedLeadCaptureEmail(
               Hi ${firstName},
             </p>
             <p style="margin:0 0 16px;">
-              Thank you for exploring ClippingBD${companyGreeting}. We noticed interest from ${params.location || 'your region'} reviewing <strong>${pagesSummary}</strong>.
+              Thank you for exploring CoderNestHQ${companyGreeting}. We noticed interest from ${params.location || 'your region'} reviewing <strong>${pagesSummary}</strong>.
             </p>
             <p style="margin:0 0 20px;">
-              Whether you need enterprise-grade architectures like <strong>MedOS</strong> (our Hospital Management System), high-throughput transactional solutions like <strong>SMM Elite</strong> (Automated Agency Marketplace), media platforms like <strong>ClippingBD Cinema</strong>, or custom Next.js App Router engineering, our senior engineers are ready to assist.
+              Whether you need enterprise-grade architectures like <strong>MedOS</strong> (our Hospital Management System), high-throughput transactional solutions like <strong>SMM Elite</strong> (Automated Agency Marketplace), media platforms like <strong>CoderNest Cinema</strong>, or custom Next.js App Router engineering, our senior engineers are ready to assist.
             </p>
             <div style="margin:28px 0;">
               <a href="${baseUrl}/contact" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:10px;">
@@ -124,7 +125,7 @@ export async function sendTrackedLeadCaptureEmail(
         </tr>
         <tr>
           <td style="padding:20px 36px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#94a3b8;text-align:center;">
-            &copy; ${new Date().getFullYear()} ClippingBD Digital Solutions. All rights reserved.
+            &copy; ${new Date().getFullYear()} CoderNestHQ Digital Solutions. All rights reserved.
           </td>
         </tr>
       </table>
@@ -140,7 +141,7 @@ export async function sendTrackedLeadCaptureEmail(
   try {
     const resendResult = await sendEmail({
       to: params.email,
-      subject: 'Connecting with ClippingBD — Project & Architecture Consultation',
+      subject: 'Connecting with CoderNestHQ — Project & Architecture Consultation',
       html,
     });
 
@@ -174,9 +175,9 @@ export async function sendTrackedLeadCaptureEmail(
         });
 
         await transporter.sendMail({
-          from: `"${settings.siteName || 'ClippingBD'}" <${settings.smtpUser}>`,
+          from: `"${settings.siteName || 'CoderNestHQ'}" <${settings.smtpUser}>`,
           to: params.email,
-          subject: 'Connecting with ClippingBD — Project & Architecture Consultation',
+          subject: 'Connecting with CoderNestHQ — Project & Architecture Consultation',
           html,
         });
 

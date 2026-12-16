@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     // 0. Security Check: Validate Webhook Secret
     const authHeader = req.headers.get('authorization');
-    const expectedSecret = process.env.WEBHOOK_SECRET || 'codernest_default_secret';
+    const expectedSecret = process.env.WEBHOOK_SECRET || 'codernesthq_default_secret';
     
     if (!authHeader || authHeader !== `Bearer ${expectedSecret}`) {
       return NextResponse.json(
@@ -61,6 +61,6 @@ export async function POST(req: NextRequest) {
 export async function GET() {
   return NextResponse.json({
     status: 'online',
-    message: 'ClippingBD Lead Harvester Webhook API is active. Send POST requests to this endpoint.',
+    message: 'CoderNestHQ Lead Harvester Webhook API is active. Send POST requests to this endpoint.',
   });
 }

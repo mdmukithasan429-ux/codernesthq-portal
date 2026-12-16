@@ -1,7 +1,7 @@
 /**
  * targetCities.ts
  * ─────────────────────────────────────────────────────────────────────────────
- * Rich city database for ClippingBD's pSEO engine.
+ * Rich city database for CoderNestHQ's pSEO engine.
  * Each entry contains unique, authentic data to ensure Google-safe, handcrafted
  * landing pages rather than templated doorway pages.
  *
@@ -28,7 +28,7 @@ export interface TargetCity {
   localUSP: string;
   /** Short punchy tagline for hero subheading */
   heroTagline: string;
-  /** Which ClippingBD service arm to lead with */
+  /** Which CoderNestHQ service arm to lead with */
   primaryService: ServiceFocus;
   /** 3 specific pain points / challenges common to this city's market */
   localChallenges: [string, string, string];

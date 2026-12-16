@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     // Fetch HTML
     const response = await fetch(validUrl, {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; ClippingBDBot/1.0; +http://codernest.agency)',
+        'User-Agent': 'Mozilla/5.0 (compatible; CoderNestHQBot/1.0; +https://codernesthq.online)',
       },
       next: { revalidate: 0 } // no cache
     });

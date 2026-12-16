@@ -6,7 +6,7 @@ import Link from 'next/link';
 export default async function DynamicLogo({ className = '' }: { className?: string }) {
   const { data: settings } = await getGlobalSettings();
   const logoUrl = settings?.logoUrl;
-  const siteName = settings?.siteName || 'ClippingBD';
+  const siteName = settings?.siteName || 'CoderNestHQ';
 
   return (
     <Link href="/" className={`flex items-center gap-2 ${className}`}>

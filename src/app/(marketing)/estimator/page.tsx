@@ -3,14 +3,14 @@ import ProjectEstimator from '@/components/ai/ProjectEstimator';
 import { ShieldCheck, Zap, Code2, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'AI Project Scope & Cost Estimator — ClippingBD Digital Solutions',
+  title: 'AI Project Scope & Cost Estimator — CoderNestHQ Digital Solutions',
   description:
     'Calculate your project scope, recommended Next.js technology stack, and estimated budget in under 60 seconds with our AI Architecture Estimator.',
   openGraph: {
-    title: 'AI Project Scope & Cost Estimator — ClippingBD',
+    title: 'AI Project Scope & Cost Estimator — CoderNestHQ',
     description:
       'Instant architectural scope, timeline breakdown, and budget calculator for Next.js, SaaS, and full-stack software platforms.',
-    url: 'https://codernest.agency/estimator',
+    url: 'https://codernesthq.online/estimator',
   },
 };
 

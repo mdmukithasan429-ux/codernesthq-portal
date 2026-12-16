@@ -6,6 +6,7 @@
 
 import { useState } from 'react';
 import { Copy, Check, ExternalLink, GitBranch } from 'lucide-react';
+import { sanitizeRichHtml } from '@/lib/utils';
 
 interface GithubSnippetProps {
   repoName: string;
@@ -46,6 +47,7 @@ export default function GithubSnippet({
   };
 
   const highlighted = highlightCode(code, language.toLowerCase());
+  const sanitizedHighlighted = sanitizeRichHtml(highlighted);
 
   return (
     <div className="rounded-2xl border border-white/10 overflow-hidden bg-[#0d1117]">
@@ -87,7 +89,7 @@ export default function GithubSnippet({
       {/* Code */}
       <div className="overflow-x-auto">
         <pre className="p-5 text-xs font-mono leading-relaxed text-slate-300">
-          <code dangerouslySetInnerHTML={{ __html: highlighted }} />
+          <code dangerouslySetInnerHTML={{ __html: sanitizedHighlighted }} />
         </pre>
       </div>
 

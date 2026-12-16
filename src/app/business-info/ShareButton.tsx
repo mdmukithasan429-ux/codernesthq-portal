@@ -6,9 +6,9 @@ import { Share2 } from 'lucide-react';
 export default function ShareButton() {
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({ title: 'ClippingBD', url: 'https://codernest.cloud/business-info' });
+      navigator.share({ title: 'CoderNestHQ', url: 'https://codernesthq.online/business-info' });
     } else {
-      navigator.clipboard.writeText('https://codernest.cloud/business-info');
+      navigator.clipboard.writeText('https://codernesthq.online/business-info');
       alert('Link copied!');
     }
   };

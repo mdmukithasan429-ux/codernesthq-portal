@@ -8,14 +8,15 @@ export async function uploadUserImage(formData: FormData) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) return { success: false, error: 'Unauthorized.' };
 
-  const file = formData.get('file') as File;
+  const file = formData.get('file') as File | null;
   if (!file) return { success: false, error: 'No file provided.' };
 
+  const crypto = await import('crypto');
   try {
     const fileExt = file.name.split('.').pop() || 'png';
-    const fileName = `uploads/user-images/${session.user.id}/${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-    
-    const blob = await put(fileName, file, { 
+    const fileName = `uploads/user-images/${session.user.id}/${Date.now()}_${crypto.randomBytes(8).toString('hex')}.${fileExt}`;
+
+    const blob = await put(fileName, file, {
       access: 'public',
       token: process.env.BLOB_READ_WRITE_TOKEN
     });

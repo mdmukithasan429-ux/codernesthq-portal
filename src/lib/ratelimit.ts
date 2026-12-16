@@ -1,5 +1,5 @@
 /**
- * Rate Limiting Utility for ClippingBD Portal
+ * Rate Limiting Utility for CoderNestHQ Portal
  * Powered by Upstash Redis & @upstash/ratelimit (Sliding Window Algorithm)
  *
  * NOTE: Ensure the following environment variables are added to your .env file:
@@ -51,7 +51,7 @@ export const trackingRatelimit = redis
   ? new Ratelimit({
       redis,
       limiter: Ratelimit.slidingWindow(10, '10 s'),
-      prefix: 'codernest:ratelimit:tracking',
+      prefix: 'codernesthq:ratelimit:tracking',
       analytics: false,
     })
   : null;
@@ -64,7 +64,7 @@ export const leadsEmailRatelimit = redis
   ? new Ratelimit({
       redis,
       limiter: Ratelimit.slidingWindow(3, '60 s'),
-      prefix: 'codernest:ratelimit:leads-email',
+      prefix: 'codernesthq:ratelimit:leads-email',
       analytics: false,
     })
   : null;

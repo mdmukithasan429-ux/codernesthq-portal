@@ -151,7 +151,7 @@ export default function LiveTrafficTable({ visitors }: LiveTrafficTableProps) {
     e.preventDefault();
     if (!leadName || !selectedVisitor) return;
 
-    const finalEmail = leadEmail || `prospect_${selectedVisitor.id}@codernest.lead`;
+    const finalEmail = leadEmail || `prospect_${selectedVisitor.id}@codernesthq.lead`;
     const hasValidCompany = selectedVisitor.companyName && !isGenericOrInvalidCompany(selectedVisitor.companyName);
 
     setIsSubmitting(true);

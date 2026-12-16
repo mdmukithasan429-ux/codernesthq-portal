@@ -6,8 +6,17 @@ import StarterKit from '@tiptap/starter-kit';
 import { Save, Bold, Italic, List, ListOrdered, Code, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { saveEmailTemplate } from '@/lib/actions/admin.actions';
+import { sanitizeRichHtml } from '@/lib/utils';
 
-export default function EmailEditor({ initialTemplate, onSuccess }: { initialTemplate?: any, onSuccess: () => void }) {
+interface EmailTemplate {
+  id: string;
+  name: string;
+  subject: string;
+  html_body: string;
+  createdAt: string;
+}
+
+export default function EmailEditor({ initialTemplate, onSuccess }: { initialTemplate?: EmailTemplate, onSuccess: () => void }) {
   const [name, setName] = useState(initialTemplate?.name || '');
   const [subject, setSubject] = useState(initialTemplate?.subject || '');
   const [isPreview, setIsPreview] = useState(false);
@@ -17,7 +26,7 @@ export default function EmailEditor({ initialTemplate, onSuccess }: { initialTem
     extensions: [
       StarterKit,
     ],
-    content: initialTemplate?.html_body || '<p>Hello {{first_name}},</p><p>Welcome to ClippingBD!</p>',
+    content: initialTemplate?.html_body || '<p>Hello {{first_name}},</p><p>Welcome to CoderNestHQ!</p>',
     editorProps: {
       attributes: {
         class: 'prose prose-invert prose-blue max-w-none min-h-[300px] focus:outline-none p-4 bg-slate-100 dark:bg-black/20 rounded-b-xl border border-t-0 border-slate-200 dark:border-white/10 text-slate-900 dark:text-white',
@@ -109,7 +118,7 @@ export default function EmailEditor({ initialTemplate, onSuccess }: { initialTem
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="Welcome to ClippingBD!"
+            placeholder="Welcome to CoderNestHQ!"
             className="w-full bg-slate-100 dark:bg-black/20 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-all"
           />
         </div>
@@ -126,13 +135,15 @@ export default function EmailEditor({ initialTemplate, onSuccess }: { initialTem
         </div>
         
         {isPreview ? (
-          <div 
+          <div
             className="w-full min-h-[300px] bg-white text-black p-8 rounded-xl overflow-auto border border-slate-200 dark:border-white/10"
-            dangerouslySetInnerHTML={{ 
-              __html: editor?.getHTML()
-                .replace('{{first_name}}', '<strong>John</strong>')
-                .replace('{{company_logo}}', '<img src="https://via.placeholder.com/150x50?text=Your+Logo" alt="Logo" style="height:40px; margin-bottom: 20px;"/>')
-              || ''
+            dangerouslySetInnerHTML={{
+              __html: sanitizeRichHtml(
+                editor?.getHTML()
+                  .replace('{{first_name}}', '<strong>John</strong>')
+                  .replace('{{company_logo}}', '<img src="https://via.placeholder.com/150x50?text=Your+Logo" alt="Logo" style="height:40px; margin-bottom: 20px;"/>')
+                || ''
+              )
             }}
           />
         ) : (

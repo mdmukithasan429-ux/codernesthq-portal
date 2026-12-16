@@ -20,10 +20,10 @@ export default function VisitorTracker() {
 
   useEffect(() => {
     // 1. Get or create Session ID
-    let sessionId = localStorage.getItem('codernest_session');
+    let sessionId = localStorage.getItem('codernesthq_session');
     if (!sessionId) {
       sessionId = generateUUID();
-      localStorage.setItem('codernest_session', sessionId);
+      localStorage.setItem('codernesthq_session', sessionId);
     }
     sessionIdRef.current = sessionId;
 

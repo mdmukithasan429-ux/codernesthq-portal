@@ -372,7 +372,7 @@ async function seed() {
       author = await prisma.user.create({
         data: {
           name: "System Admin",
-          email: "admin@codernest.cloud",
+          email: "admin@codernesthq.online",
           role: "SUPER_ADMIN",
         }
       });

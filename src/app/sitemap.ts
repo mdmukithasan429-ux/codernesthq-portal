@@ -17,7 +17,7 @@ import type { MetadataRoute } from 'next';
 import { sitemapCities } from '@/lib/data/targetCities';
 import { prisma } from '@/lib/prisma';
 
-const BASE_URL = 'https://www.codernest.cloud';
+const BASE_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online').replace(/\/$/, '');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

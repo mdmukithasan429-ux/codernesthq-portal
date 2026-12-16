@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     const response = NextResponse.json({ success: true });
     
     response.cookies.set({
-      name: 'codernest_impersonate_id',
+      name: 'codernesthq_impersonate_id',
       value: targetUserId,
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -49,7 +49,7 @@ export async function DELETE(req: NextRequest) {
     
     // Remove the cookie
     response.cookies.set({
-      name: 'codernest_impersonate_id',
+      name: 'codernesthq_impersonate_id',
       value: '',
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

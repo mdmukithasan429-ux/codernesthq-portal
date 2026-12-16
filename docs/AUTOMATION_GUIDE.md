@@ -1,11 +1,11 @@
-# CoderNest Lead Harvester - Automation Guide
+# CoderNestHQ Lead Harvester - Automation Guide
 
-Welcome to the CoderNest Universal Webhook Automation Guide. This document explains how to automatically funnel high-ticket leads from external platforms (like Upwork, Fiverr, LinkedIn, or Legiit) directly into your CRM.
+Welcome to the CoderNestHQ Universal Webhook Automation Guide. This document explains how to automatically funnel high-ticket leads from external platforms (like Upwork, Fiverr, LinkedIn, or Legiit) directly into your CRM.
 
 ## The Webhook Endpoint
 
 Your universal ingestion endpoint is:
-`POST https://codernest.cloud/api/webhooks/leads`
+`POST https://codernesthq.online/api/webhooks/leads`
 
 ### Security
 All requests to this endpoint must include an `Authorization` header containing your `WEBHOOK_SECRET`. 
@@ -36,18 +36,18 @@ Your automation tools (Zapier, Make, custom scrapers) must send a JSON payload i
 1. **Name:** Auto-capitalized and trimmed. If missing, defaults to "Unknown Lead".
 2. **Email:** Validated via strict Regex. **Invalid emails will cause the webhook to fail with a `400 Bad Request`**.
 3. **Source:** Validated against known platforms (Upwork, Legiit, Fiverr, LinkedIn, Website, Manual). Unrecognized sources default to "Unknown Platform".
-4. **Duplicates:** If the email already exists in your CoderNest CRM, the system will gracefully update the lead's `updatedAt` activity timestamp rather than creating a duplicate.
+4. **Duplicates:** If the email already exists in your CoderNestHQ CRM, the system will gracefully update the lead's `updatedAt` activity timestamp rather than creating a duplicate.
 
 ---
 
 ## Integration Examples
 
 ### 1. Zapier / Make.com Integration
-If you are scraping Upwork RSS feeds or receiving emails from platforms, you can use Zapier or Make to parse the data and POST it to CoderNest.
+If you are scraping Upwork RSS feeds or receiving emails from platforms, you can use Zapier or Make to parse the data and POST it to CoderNestHQ.
 
 **Setup in Make.com (Integromat):**
 1. Add an **HTTP: Make a request** module.
-2. **URL:** `https://codernest.cloud/api/webhooks/leads`
+2. **URL:** `https://codernesthq.online/api/webhooks/leads`
 3. **Method:** `POST`
 4. **Headers:**
    - Key: `Authorization` | Value: `Bearer YOUR_WEBHOOK_SECRET`
@@ -61,7 +61,7 @@ If you are building your own custom scraper to hunt leads, you can push them dir
 ```python
 import requests
 
-webhook_url = "https://codernest.cloud/api/webhooks/leads"
+webhook_url = "https://codernesthq.online/api/webhooks/leads"
 headers = {
     "Authorization": "Bearer YOUR_WEBHOOK_SECRET",
     "Content-Type": "application/json"
@@ -78,7 +78,7 @@ payload = {
 response = requests.post(webhook_url, json=payload, headers=headers)
 
 if response.status_code == 201:
-    print("Lead successfully injected into CoderNest!")
+    print("Lead successfully injected into CoderNestHQ!")
 else:
     print(f"Failed to push lead: {response.text}")
 ```

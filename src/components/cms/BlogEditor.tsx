@@ -4,17 +4,19 @@ import { useState, useRef, useEffect } from 'react';
 import { Upload, X, Save, Image as ImageIcon, CheckCircle2, CircleDashed, Copy, Check } from 'lucide-react';
 import { createBlog, updateBlog, uploadBlogImage } from '@/lib/actions/blog.actions';
 import toast from 'react-hot-toast';
+import { sanitizeRichHtml } from '@/lib/utils';
+import type { BlogPost } from '@/types';
 
-export default function BlogEditor({ 
-  initialData, 
-  onSuccess 
-}: { 
-  initialData?: any, 
-  onSuccess?: () => void 
+export default function BlogEditor({
+  initialData,
+  onSuccess
+}: {
+  initialData?: BlogPost,
+  onSuccess?: () => void
 }) {
   const [title, setTitle] = useState(initialData?.title || '');
   const [slug, setSlug] = useState(initialData?.slug || '');
-  const [status, setStatus] = useState<'draft' | 'published'>(initialData?.status || 'draft');
+  const [status, setStatus] = useState<'draft' | 'published'>(initialData?.status === 'published' ? 'published' : 'draft');
   const [coverImage, setCoverImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(initialData?.cover_image || null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -382,9 +384,9 @@ export default function BlogEditor({
             <div className="bg-slate-100 dark:bg-black/40 px-4 py-2 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Live Preview</span>
             </div>
-            <div 
+            <div
               className="flex-1 p-6 overflow-y-auto"
-              dangerouslySetInnerHTML={{ __html: rawHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(rawHtml) }}
             />
           </div>
         </div>

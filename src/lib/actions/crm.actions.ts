@@ -25,11 +25,11 @@ export async function createLead(formData: FormData) {
     // Send auto-email to client
     await sendEmail({
       to: email,
-      subject: "Thanks for reaching out to ClippingBD!",
+      subject: "Thanks for reaching out to CoderNestHQ!",
       html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
           <h2 style="color: #3b82f6;">Hi ${name},</h2>
-          <p>Thanks for contacting ClippingBD! We've received your message and our team is already reviewing it.</p>
+          <p>Thanks for contacting CoderNestHQ! We've received your message and our team is already reviewing it.</p>
           <p>We'll get back to you within 24 hours to discuss how we can help with your project.</p>
           <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
           <p style="font-size: 12px; color: #666;">This is an automated confirmation. No need to reply to this email.</p>
@@ -38,8 +38,9 @@ export async function createLead(formData: FormData) {
     });
 
     // Notify admin
+    const adminEmail = process.env.ADMIN_EMAIL || "contact@codernesthq.online";
     await sendEmail({
-      to: "admin@codernest.agency",
+      to: adminEmail,
       subject: `New Lead: ${name}`,
       html: `
         <div style="font-family: sans-serif;">
@@ -70,6 +71,7 @@ export async function getLeads() {
     const leads = await prisma.lead.findMany({
       where: {
         NOT: [
+          { email: { endsWith: '@codernesthq.lead' } },
           { email: { endsWith: '@codernest.lead' } },
           { email: { contains: 'prospect_' } }
         ]

@@ -38,16 +38,10 @@ const flagshipProjects: FlagshipProject[] = [
     liveUrl: "https://smm-panel-liart.vercel.app/",
   },
   {
-    name: "ClippingBD Cinema",
+    name: "CoderNest Cinema",
     category: "Movie Database & Reviews",
     description: "4K cinema interface, real-time TMDB trending algorithms, and SSR optimization.",
     liveUrl: "https://cine-nest-movie-site.vercel.app/",
-  },
-  {
-    name: "DevVibe",
-    category: "Tech-Themed Brand",
-    description: "Modern e-commerce platform with automated catalog indexing and micro-interactions.",
-    liveUrl: "https://mukit.codernest.cloud/#projects",
   },
 ];
 
@@ -64,8 +58,8 @@ const coreTechStack: string[] = [
 
 export default function FounderPortfolioSpotlight() {
   const [isViewerOpen, setIsViewerOpen] = useState<boolean>(false);
-  const [activeUrl, setActiveUrl] = useState<string>("https://mukit.codernest.cloud/");
-  const [activeTitle, setActiveTitle] = useState<string>("MD Mukit Hasan — Full Stack & AI Specialist");
+  const [activeUrl, setActiveUrl] = useState<string>("/");
+  const [activeTitle, setActiveTitle] = useState<string>("CoderNestHQ — Full Stack Portfolio");
 
   const openLiveViewer = (url: string, title: string) => {
     setActiveUrl(url);
@@ -102,13 +96,13 @@ export default function FounderPortfolioSpotlight() {
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                  MD Mukit Hasan{" "}
+                  CoderNestHQ{" "}
                   <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#00F2FE] to-[#3B82F6]">
-                    — Personal Portfolio
+                    — Full Stack Portfolio
                   </span>
                 </h3>
                 <p className="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-                  Founder @ ClippingBD | Full Stack Web Developer & AI Specialist. Architecting world-class SaaS solutions, high-performance web applications, and intelligent Gemini AI integrations.
+                  Elite B2B Software Agency | Full Stack Web Development & AI Integration. Architecting world-class SaaS solutions, high-performance web applications, and intelligent AI integrations.
                 </p>
               </div>
 
@@ -116,7 +110,7 @@ export default function FounderPortfolioSpotlight() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => openLiveViewer("https://mukit.codernest.cloud/", "MD Mukit Hasan — Full Stack & AI Specialist")}
+                  onClick={() => openLiveViewer("/", "CoderNestHQ — Full Stack Portfolio")}
                   className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#00F2FE] to-[#3B82F6] hover:from-[#00d8e4] hover:to-[#2563eb] text-white font-bold text-sm flex items-center gap-2.5 shadow-[0_0_25px_-5px_rgba(59,130,246,0.5)] hover:scale-105 transition-all duration-300"
                 >
                   <MonitorPlay className="w-4 h-4" />
@@ -124,21 +118,19 @@ export default function FounderPortfolioSpotlight() {
                 </button>
 
                 <a
-                  href="https://mukit.codernest.cloud/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/portfolio"
                   className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm flex items-center gap-2 transition-all hover:scale-105"
                 >
-                  <span>mukit.codernest.cloud</span>
+                  <span>View All Projects</span>
                   <ExternalLink className="w-4 h-4 text-slate-400" />
                 </a>
 
                 <a
-                  href="https://github.com/mukithasan232"
+                  href="https://github.com/codernesthq"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-sm flex items-center gap-2 transition-all"
-                  title="GitHub Profile"
+                  title="CoderNestHQ GitHub"
                 >
                   <Github className="w-4 h-4" />
                   <span className="hidden sm:inline">GitHub</span>
@@ -219,11 +211,11 @@ export default function FounderPortfolioSpotlight() {
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() => openLiveViewer("https://mukit.codernest.cloud/", "MD Mukit Hasan — Full Stack & AI Specialist")}
+                  onClick={() => openLiveViewer("/", "CoderNestHQ — Full Stack Portfolio")}
                   className="w-full py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 hover:text-white text-xs font-bold transition-all flex items-center justify-center gap-2"
                 >
                   <Zap className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Launch Mukit's Full Portfolio in Interactive View</span>
+                  <span>Launch CoderNestHQ Portfolio in Interactive View</span>
                 </button>
               </div>
             </div>

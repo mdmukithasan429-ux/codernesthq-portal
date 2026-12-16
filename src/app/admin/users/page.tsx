@@ -225,7 +225,7 @@ export default function UserManagementPage() {
                       type="email"
                       {...register('email')}
                       className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md py-2.5 transition-colors"
-                      placeholder="employee@codernest.com"
+                      placeholder="employee@codernesthq.online"
                     />
                   </div>
                   {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}

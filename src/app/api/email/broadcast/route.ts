@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Construct Personalized Jobs for QStash Queue
-    const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.agency';
+    const rawAppUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online';
     const baseUrl = rawAppUrl.replace(/\/$/, '');
 
     const emailJobs: EmailJobPayload[] = targetLeads.map((lead) => {

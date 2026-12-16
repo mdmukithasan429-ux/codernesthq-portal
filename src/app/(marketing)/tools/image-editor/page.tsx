@@ -252,7 +252,7 @@ export default function ImageEditorPage() {
             {resultUrl && (
               <a
                 href={resultUrl}
-                download={`codernest_${selectedFile?.name}`}
+                download={`codernesthq_${selectedFile?.name}`}
                 className="w-full py-4 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-400 hover:to-emerald-400 text-white font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-lg shadow-green-500/20"
               >
                 <Download className="w-5 h-5" /> Download Processed Image

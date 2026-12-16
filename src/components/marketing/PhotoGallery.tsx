@@ -48,7 +48,7 @@ export default function PhotoGallery() {
         {/* Header */}
         <div className="text-center mb-16 space-y-4">
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Life at ClippingBD
+            Life at CoderNestHQ
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             Behind the code, we are a collective of creators, thinkers, and builders. Take a peek into our culture and everyday life.

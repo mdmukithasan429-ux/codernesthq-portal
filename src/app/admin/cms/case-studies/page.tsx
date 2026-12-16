@@ -767,7 +767,7 @@ export default function CaseStudiesCmsPage() {
                   <input
                     {...register('liveDemoUrl')}
                     className="w-full px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl focus:border-purple-500 outline-none text-white text-sm placeholder-slate-500 transition"
-                    placeholder="https://medos.codernest.agency"
+                    placeholder="https://your-project.com"
                   />
                 </div>
 
@@ -778,7 +778,7 @@ export default function CaseStudiesCmsPage() {
                   <input
                     {...register('githubUrl')}
                     className="w-full px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl focus:border-purple-500 outline-none text-white text-sm placeholder-slate-500 transition"
-                    placeholder="https://github.com/codernest/medos"
+                    placeholder="https://github.com/your-org/your-repo"
                   />
                 </div>
               </div>

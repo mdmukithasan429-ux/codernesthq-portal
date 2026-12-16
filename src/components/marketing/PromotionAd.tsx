@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { sanitizeCustomMarkup } from "@/lib/utils";
+import { sanitizeCustomMarkup, sanitizeRichHtml } from "@/lib/utils";
 
 interface BrandPromotion {
   id: string;
@@ -48,9 +48,9 @@ export function PromotionAd() {
       </div>
       
       {sanitizeCustomMarkup(promo.adCodeHtml) ? (
-        <div 
+        <div
           className="w-full flex items-center justify-center p-4 min-h-[250px]"
-          dangerouslySetInnerHTML={{ __html: sanitizeCustomMarkup(promo.adCodeHtml) ?? '' }}
+          dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(sanitizeCustomMarkup(promo.adCodeHtml) ?? '') }}
         />
       ) : (
         <Link 

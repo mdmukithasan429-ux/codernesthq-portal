@@ -14,7 +14,7 @@ import {
 } from '@/lib/cache/cached-queries';
 
 export const metadata: Metadata = {
-  title: 'Professional Photo Editing & Clipping Path Services | ClippingBD',
+  title: 'Professional Photo Editing & Clipping Path Services | CoderNestHQ',
   description: 'Clipping Path, Multi-Layer Masking, Ghost Mannequin, and High-End Retouching services starting at $0.20/image for e-commerce and creative studios.',
 };
 
@@ -91,7 +91,7 @@ export default async function ImageEditingServicesPage() {
         {/* Dynamic Before/After Showcase Slider Gallery */}
         <BeforeAfterGallery showcases={showcases} />
 
-        {/* Dynamic Pricing Plans (ClippingBD Engine) */}
+        {/* Dynamic Pricing Plans (CoderNestHQ Engine) */}
         <div id="pricing">
           <PricingPlans plans={pricingPlans} />
         </div>

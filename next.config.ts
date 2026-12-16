@@ -8,15 +8,30 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === 'production' ? { exclude: ['error', 'warn'] } : false,
   },
 
-
+  // Optimize package imports & server actions
   experimental: {
     serverActions: {
       bodySizeLimit: '10mb',
     },
+    optimizePackageImports: [
+      'lucide-react',
+      'framer-motion',
+      '@radix-ui/react-icons',
+      'date-fns',
+      'clsx',
+      'tailwind-merge',
+      'recharts',
+    ],
   },
 
   images: {
     formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 31536000, // 1 year
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     // Allow Next.js <Image> to optimize images from these external sources.
     // Add more domains here as new integrations are added.
     remotePatterns: [
@@ -83,6 +98,9 @@ const nextConfig: NextConfig = {
       "form-action 'self'",
       "frame-ancestors 'self'",
       "upgrade-insecure-requests",
+      "block-all-mixed-content",
+      "manifest-src 'self'",
+      "worker-src 'self' blob:",
     ].join('; ');
 
     return [
@@ -96,6 +114,20 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+        ],
+      },
+      // Cache static assets aggressively
+      {
+        source: '/:path*/:file*\\.(ico|png|jpg|jpeg|gif|webp|avif|svg|woff|woff2|css|js|map)$',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      // Cache API responses appropriately
+      {
+        source: '/api/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store, must-revalidate' },
         ],
       },
     ];

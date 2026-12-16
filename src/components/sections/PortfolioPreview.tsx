@@ -7,11 +7,11 @@ import Image from "next/image";
 
 const projects = [
     {
-        title: "MD Mukit Hasan Portfolio",
+        title: "CoderNestHQ Portfolio",
         category: "Full Stack & AI Specialist",
         image: "/uploads/media/1788382787841-202593526-Screenshot2026-09-03at2.59.43AM.png",
-        slug: "mukit-codernest-cloud",
-        liveUrl: "https://mukit.codernest.cloud/",
+        slug: "codernesthq-portfolio",
+        liveUrl: "/portfolio",
     },
     {
         title: "MedOS",
@@ -28,7 +28,7 @@ const projects = [
         liveUrl: "https://smm-panel-liart.vercel.app/",
     },
     {
-        title: "ClippingBD Cinema",
+        title: "CoderNest Cinema",
         category: "Premium Movie Database",
         image: "/uploads/media/1788382441956-422497682-Screenshot2026-09-03at2.53.54AM.png",
         slug: "cine-nest-movie-site-vercel-app",

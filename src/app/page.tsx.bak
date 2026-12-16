@@ -21,7 +21,7 @@ export default function Home() {
             Ready to Build Something <br /> Extraordinary?
           </h2>
           <p className="text-blue-100 text-lg mb-12 max-w-2xl mx-auto">
-            Join 50+ successful companies that have transformed their digital presence with CoderNest.
+            Join 50+ successful companies that have transformed their digital presence with CoderNestHQ.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <button className="px-10 py-5 rounded-2xl bg-white text-blue-600 font-bold hover:bg-blue-50 transition-all text-lg shadow-xl">

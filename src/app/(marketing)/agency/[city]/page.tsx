@@ -4,7 +4,7 @@
  * Generates a unique, handcrafted local landing page for each city in
  * targetCities. Content adapts based on:
  *   • focusIndustry   → section framing and service emphasis
- *   • primaryService  → which ClippingBD arm is featured first
+ *   • primaryService  → which CoderNestHQ arm is featured first
  *   • localUSP        → hero value proposition
  *   • localChallenges → pain-point section
  *   • trustStat       → social proof callout
@@ -49,8 +49,10 @@ export async function generateMetadata({
   const city = getCityBySlug(slug);
   if (!city) return { title: 'Not Found' };
 
-  const title = `${city.focusIndustry} Web Agency in ${city.name} | ClippingBD`;
-  const description = `ClippingBD is ${city.name}'s elite software agency specialising in ${city.focusIndustry}. ${city.localUSP}`;
+  const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernesthq.online";
+  const title = `${city.focusIndustry} Web Agency in ${city.name} | CoderNestHQ`;
+  const description = `CoderNestHQ is ${city.name}'s elite software agency specialising in ${city.focusIndustry}. ${city.localUSP}`;
+  const pageUrl = `${SITE_URL}/agency/${city.slug}`;
 
   return {
     title,
@@ -59,7 +61,7 @@ export async function generateMetadata({
       title,
       description,
       type: 'website',
-      url: `https://codernest.agency/agency/${city.slug}`,
+      url: pageUrl,
     },
     twitter: {
       card: 'summary_large_image',
@@ -67,7 +69,7 @@ export async function generateMetadata({
       description,
     },
     alternates: {
-      canonical: `https://codernest.agency/agency/${city.slug}`,
+      canonical: pageUrl,
     },
   };
 }
@@ -179,7 +181,7 @@ function getServices(city: TargetCity) {
   return [webServices[0], imageServices[0], webServices[1]];
 }
 
-// ─── Why ClippingBD — universal pillars with city-aware copy ──────────────────
+// ─── Why CoderNestHQ — universal pillars with city-aware copy ─────────────────
 
 function getWhyPoints(city: TargetCity) {
   return [
@@ -374,7 +376,7 @@ export default async function CityLandingPage({
               {city.heroTagline}
             </h3>
             <p className="text-slate-600 dark:text-slate-400">
-              ClippingBD has delivered production-ready solutions for {city.focusIndustry} businesses
+              CoderNestHQ has delivered production-ready solutions for {city.focusIndustry} businesses
               across {city.name} and beyond. We don't just write code — we become the technical
               partner your growth depends on.
             </p>
@@ -418,7 +420,7 @@ export default async function CityLandingPage({
         </div>
       </section>
 
-      {/* ══ WHY CODERNEST ═══════════════════════════════════════════════════ */}
+      {/* ══ WHY CODERNESTHQ ═════════════════════════════════════════════════ */}
       <section className="py-24 px-4 max-w-7xl mx-auto">
         <MotionDiv
           initial={{ opacity: 0, y: 20 }}
@@ -427,7 +429,7 @@ export default async function CityLandingPage({
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">
-            Why {city.name} businesses choose ClippingBD
+            Why {city.name} businesses choose CoderNestHQ
           </h2>
           <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
             We're not a generic agency. We understand {city.focusIndustry} and we've built a
@@ -504,7 +506,7 @@ export default async function CityLandingPage({
             digital space?
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto">
-            Join {city.focusIndustry} businesses in {city.name} that chose ClippingBD as their
+            Join {city.focusIndustry} businesses in {city.name} that chose CoderNestHQ as their
             engineering partner. Let's build something exceptional together.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

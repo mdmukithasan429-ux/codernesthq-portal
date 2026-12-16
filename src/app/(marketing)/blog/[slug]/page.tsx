@@ -12,7 +12,7 @@ import { PromotionAd } from "@/components/marketing/PromotionAd";
 // Incremental Static Regeneration (ISR) - Cache on global Edge CDN for 24h (stale-while-revalidate)
 export const revalidate = 86400;
 
-const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernest.cloud";
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://codernesthq.online";
 
 export async function generateStaticParams() {
     try {
@@ -35,10 +35,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const postUrl = `${SITE_URL}/blog/${slug}`;
     const imageUrl = post.cover_image || post.imageUrl || `${SITE_URL}/default-og.png`;
-    const description = post.excerpt || post.metaDesc || `Read ${post.title} on ClippingBD`;
+    const description = post.excerpt || post.metaDesc || `Read ${post.title} on CoderNestHQ`;
 
     return {
-        title: `${post.title} | ClippingBD`,
+        title: `${post.title} | CoderNestHQ`,
         description: description,
         openGraph: {
             title: post.title,
@@ -97,12 +97,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         dateModified: post.updatedAt ? new Date(post.updatedAt).toISOString() : new Date(post.createdAt).toISOString(),
         author: {
             "@type": "Organization",
-            name: "ClippingBD",
+            name: "CoderNestHQ",
             url: SITE_URL,
         },
         publisher: {
             "@type": "Organization",
-            name: "ClippingBD",
+            name: "CoderNestHQ",
             url: SITE_URL,
             logo: {
                 "@type": "ImageObject",
@@ -153,9 +153,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
                     <div className="pt-12 border-t border-white/5 flex items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-bold">CN</div>
+                            <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-bold">CNHQ</div>
                             <div>
-                                <p className="font-bold text-slate-900 dark:text-white">ClippingBD Team</p>
+                                <p className="font-bold text-slate-900 dark:text-white">CoderNestHQ Team</p>
                                 <p className="text-xs text-slate-500">Expert Insights</p>
                             </div>
                         </div>

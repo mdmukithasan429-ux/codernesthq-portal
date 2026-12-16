@@ -21,14 +21,14 @@ export async function POST(req: Request) {
     }
 
     const slug = crypto.randomBytes(3).toString('hex');
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernest.cloud';
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://codernesthq.online';
     const trackingUrl = targetUrl ? `${baseUrl}/api/r/${slug}` : null;
 
     let finalTargetUrl = targetUrl;
     if (targetUrl) {
       try {
         const urlObj = new URL(targetUrl);
-        urlObj.searchParams.set('utm_source', 'codernest_portal');
+        urlObj.searchParams.set('utm_source', 'codernesthq_portal');
         urlObj.searchParams.set('utm_medium', 'affiliate_banner');
         urlObj.searchParams.set('utm_campaign', slug);
         finalTargetUrl = urlObj.toString();

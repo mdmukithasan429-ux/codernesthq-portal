@@ -8,7 +8,7 @@ import LiveTrafficClient from './LiveTrafficClient';
 import DateRangeFilter from '@/components/admin/DateRangeFilter';
 
 export const metadata: Metadata = {
-  title: 'Live Traffic | ClippingBD Admin',
+  title: 'Live Traffic | CoderNestHQ Admin',
 };
 
 // Force dynamic so we always get the freshest data
