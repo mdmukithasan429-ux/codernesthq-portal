@@ -18,7 +18,8 @@ import {
   Cloud,
   User,
   ExternalLink,
-  Search
+  Search,
+  Trash2
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { 
@@ -116,18 +117,42 @@ function ScoreBadge({ score, highIntent }: { score: number; highIntent: boolean 
   );
 }
 
-export default function LiveTrafficTable({ visitors }: LiveTrafficTableProps) {
+export default function LiveTrafficTable({ visitors, onVisitorUpdate }: LiveTrafficTableProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedVisitor, setSelectedVisitor] = useState<VisitorItem | null>(null);
   const [leadName, setLeadName] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
+
   // Reveal Contacts state
   const [isContactsModalOpen, setIsContactsModalOpen] = useState(false);
   const [discoveredContacts, setDiscoveredContacts] = useState<any[]>([]);
   const [isDiscovering, setIsDiscovering] = useState(false);
   const [selectedDomainForContacts, setSelectedDomainForContacts] = useState<string | null>(null);
+
+  // Delete state
+  const [isDeleting, setIsDeleting] = useState<string | null>(null);
+
+  const handleDeleteVisitor = async (visitorId: string) => {
+    if (!confirm("Are you sure you want to delete this visitor? This action cannot be undone.")) return;
+
+    setIsDeleting(visitorId);
+    try {
+      const res = await fetch(`/api/admin/visitors/${visitorId}`, {
+        method: "DELETE",
+      });
+
+      if (!res.ok) throw new Error("Failed to delete visitor");
+
+      toast.success("Visitor deleted successfully");
+      onVisitorUpdate?.();
+    } catch (error) {
+      console.error("Delete visitor error:", error);
+      toast.error("Failed to delete visitor");
+    } finally {
+      setIsDeleting(null);
+    }
+  };
 
   // A visitor is CRM-worthy only if they spent ≥ 10 seconds OR visited ≥ 2 pages
   const isLeadWorthy = (visitor: VisitorItem): boolean => {
@@ -402,6 +427,24 @@ export default function LiveTrafficTable({ visitors }: LiveTrafficTableProps) {
                           Low engagement
                         </span>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteVisitor(visitor.id)}
+                        disabled={isDeleting === visitor.id}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-lg transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                        title="Delete visitor"
+                      >
+                        {isDeleting === visitor.id ? (
+                          <span className="flex items-center gap-1">
+                            <svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24">
+                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                            </svg>
+                          </span>
+                        ) : (
+                          <Trash2 className="w-3.5 h-3.5" />
+                        )}
+                      </button>
                     </td>
                   </tr>
                 );

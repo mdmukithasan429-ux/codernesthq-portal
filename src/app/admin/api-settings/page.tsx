@@ -13,8 +13,10 @@ function ApiSettingsContent() {
     upworkApiKey: '',
     upworkAccessToken: '',
     upworkRefreshToken: '',
+    upworkTokenExpiry: 0,
     legiitApiKey: '',
-    fiverrWebhookUrl: ''
+    fiverrWebhookUrl: '',
+    serperApiKey: ''
   });
   const searchParams = useSearchParams();
 
@@ -146,6 +148,21 @@ function ApiSettingsContent() {
               className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 text-slate-900 dark:text-white"
             />
             <p className="text-xs text-slate-500 mt-2">The endpoint URL for receiving real-time buyer requests from Fiverr.</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+              Serper API Key
+            </label>
+            <input
+              type="password"
+              name="serperApiKey"
+              value={formData.serperApiKey}
+              onChange={handleChange}
+              placeholder="e.g. abc123..."
+              className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 text-slate-900 dark:text-white"
+            />
+            <p className="text-xs text-slate-500 mt-2">Required for Google Search-based job hunting via Serper API. Get your key at <a href="https://serper.dev" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline">serper.dev</a>.</p>
           </div>
 
           <div className="pt-4 border-t border-slate-200 dark:border-white/10 flex justify-end">

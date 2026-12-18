@@ -19,7 +19,7 @@ const contactJsonLd = {
     logo: `${SITE_URL}/favicon.ico`,
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+880-1302522870",
+      telephone: "+880 1862579883",
       contactType: "customer service",
       availableLanguage: "English",
       areaServed: "Worldwide",
@@ -36,7 +36,7 @@ const contactJsonLd = {
       addressCountry: "BD",
       addressRegion: "Bangladesh"
     },
-    email: "contact@codernesthq.online"
+    email: "mdmukithasan689@gmail.com"
   }
 };
 

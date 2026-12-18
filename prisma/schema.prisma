@@ -50,15 +50,7 @@ model User {
   accounts      Account[]
   sessions      Session[]
   blogs         Blog[]
-}
-
-model VerificationToken {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
-  identifier String
-  token      String   @unique
-  expires    DateTime
-
-  @@unique([identifier, token])
+  applications  Application[]
 }
 
 // Application Models
@@ -87,7 +79,7 @@ model Blog {
   views       Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
 }
 
@@ -101,7 +93,7 @@ model Lead {
   status    String   @default("new")
   source           String   @default("Main B2B Agency")
   serviceRequested String?
-  
+
   hasNewReply      Boolean  @default(false)
   lastReplySnippet String?
 
@@ -139,13 +131,11 @@ model ServicePricing {
   tier          String
   price         Int
   priceLabel    String?
-  features      String[]
-  ctaLabel      String
   stripePriceId String?
   isPopular     Boolean  @default(false)
   customHtml    String?
   displayOrder  Int      @default(0)
-  
+
   // Dynamic Pricing Fields
   baseMonthlyPrice     Float?
   baseYearlyPrice      Float?
@@ -188,19 +178,19 @@ model SystemSettings {
   faviconUrl          String?
   brandColor          String   @default("#3B82F6")
   secondaryColor      String   @default("#00F2FE")
-  
+
   // Contact
   address             String?
   primaryEmail        String?
   supportEmail        String?
   phone               String?
-  
+
   // SMTP
   smtpHost            String?
   smtpPort            Int?
   smtpUser            String?
   smtpPassword        String?
-  
+
   // Integrations
   googleAnalyticsId   String?
   facebookPixelId     String?
@@ -208,7 +198,7 @@ model SystemSettings {
   customFooterScripts String?
   googleAdsScript     String?
   impactTagScript     String?
-  
+
   // Alert Gateway Credentials
   telegramBotToken    String?
   whatsappAccessToken String?
@@ -216,10 +206,10 @@ model SystemSettings {
   twilioAccountSid    String?
   twilioAuthToken     String?
   twilioPhoneNumber   String?
-  
+
   // Automation
   n8nWebhookUrl       String?
-  
+
   // Company Stats
   foundedYear         String   @default("2023")
   totalClients        Int      @default(50)
@@ -291,7 +281,7 @@ model Invoice {
   description       String?
   items             Json?
   dueDate           DateTime?
-  
+
   totalProjectAmount Float?
   advanceAmount      Float?   @default(0)
   extraAddAmount     Float?   @default(0)
@@ -361,7 +351,7 @@ model PageView {
   url       String
   timeSpent Int      @default(0) // Time in seconds
   createdAt DateTime @default(now())
-  
+
   visitor   Visitor  @relation(fields: [visitorId], references: [id], onDelete: Cascade)
 }
 
@@ -397,6 +387,53 @@ model EmailTrackingLog {
   lead       Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
 }
 
+// ── Job Hunter & Application System ──────────────────────────────────────────
+
+model Job {
+  id            String   @id @default("_id") @map("_id")
+  title         String
+  slug          String   @unique
+  description   String?
+  company       String
+  location      String
+  salary        String?
+  experience    String
+  employmentType String   @default("full-time") // full-time, part-time, contract, internship
+  status        String   @default("active") // active, closed, filled
+  category      String   @default("software-dev")
+  tags          String[]
+  remoteOk      Boolean  @default(false)
+  descriptionHtml String?
+  requirements  String?
+  benefits      String?
+  postedAt      DateTime @default(now())
+  expiresAt     DateTime?
+  applicationCount Int   @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  applications  Application[]
+}
+
+model Application {
+  id             String   @id @default("_id") @map("_id")
+  userId         String   @db.ObjectId
+  jobId          String   @db.ObjectId
+  fullName       String
+  email          String
+  phone          String?
+  resumeUrl      String?
+  coverLetter    String?
+  status         String   @default("pending") // pending, reviewed, accepted, rejected
+  appliedAt      DateTime @default(now())
+  reviewedAt     DateTime?
+  notes          String?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job    Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+}
+
 // ── Photo Editing Services & Pricing Models (CoderNestHQ Engine) ────────────
 
 model PhotoService {
@@ -428,30 +465,29 @@ model PricingPlan {
   id              String           @id @default(auto()) @map("_id") @db.ObjectId
   category        ServiceCategory  @default(SOFTWARE_DEV)
   modelType       PricingModelType @default(FIXED_PACKAGE)
-  
+
   title           String           // e.g. "Clipping Path" or "Dedicated Node.js Contractor"
   name            String?          // Backward compatible alias
   priceDisplay    String           // e.g. "$0.20", "$40", "$5,000"
   unitLabel       String           @default("/month") // e.g. "/per image", "/hour", "/month", "/project"
   unit            String?          @default("/per image") // Backward compatible alias
-  
+
   badge           String?          // e.g. "Most Popular", "Best Value"
   isPopular       Boolean          @default(false)
-  
+
   description     String?
   features        String[]         // Bullet points
   minQuantity     Int?             // For unit-based (e.g. min 50 images or min 10 hrs)
-  
+
   ctaText         String           @default("Get Started")
   ctaAction       String           @default("contact") // "checkout", "contact", "whatsapp"
   ctaLink         String?          @default("#contact")
-  
+
   order           Int              @default(0)
   isActive        Boolean          @default(true)
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
 }
-
 
 model BeforeAfterShowcase {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
@@ -476,13 +512,13 @@ model AlertChannel {
   platform     ChannelPlatform
   identifier   String          // Phone number (e.g., +8801...) or Telegram Chat ID
   label        String?         // e.g., "Personal Mobile", "Ops WhatsApp"
-  
+
   isVerified   Boolean         @default(false)
   isActive     Boolean         @default(false)
-  
+
   otpHash      String?         // Encrypted/Hashed 6-digit OTP
   otpExpiresAt DateTime?
-  
+
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
@@ -543,8 +579,8 @@ enum PlatformType {
 model SocialLink {
   id        String       @id @default(cuid()) @map("_id")
   platform  PlatformType @default(CUSTOM)
-  label     String       
-  url       String       
+  label     String
+  url       String
   order     Int          @default(0)
   isActive  Boolean      @default(true)
   createdAt DateTime     @default(now())
@@ -562,5 +598,5 @@ model BrandPromotion {
   clicks      Int      @default(0)
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
-

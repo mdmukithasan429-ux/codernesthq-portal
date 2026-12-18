@@ -6,8 +6,8 @@ import ContactForm from '@/components/marketing/ContactForm'
 
 export default function ContactClient({ settings }: { settings: any }) {
   const address = settings?.address || 'Bangladesh\nServing US & EU Global Markets';
-  const email = settings?.primaryEmail || 'contact@codernesthq.online';
-  const phone = settings?.phone || '+880 1302522870';
+  const email = settings?.primaryEmail || 'mdmukithasan689@gmail.com';
+  const phone = settings?.phone || '+880 1862579883';
 
   return (
     <main className="relative min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-50 overflow-hidden pt-28 pb-24 transition-colors duration-300">

@@ -46,7 +46,7 @@ export default async function Footer() {
     }
 
     const siteName = settings?.siteName || "CoderNestHQ";
-    const primaryEmail = settings?.primaryEmail || "contact@codernesthq.online";
+    const primaryEmail = settings?.primaryEmail || "mdmukithasan689@gmail.com";
 
     let socialLinks: SocialLink[] = [];
     try {

@@ -18,16 +18,17 @@ export const revalidate = 0;
 export default async function LiveTrafficPage({
   searchParams,
 }: {
-  searchParams?: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ range?: string; start?: string; end?: string }>;
 }) {
   const session = await getServerSession(authOptions);
-  
+
   if (!session?.user || (session.user.role !== 'SUPER_ADMIN' && session.user.role !== 'EMPLOYEE')) {
     redirect('/auth/login');
   }
 
   // Parse Date Range filter
-  const range = (searchParams?.range as string) || 'today';
+  const resolvedSearchParams = await searchParams;
+  const range = resolvedSearchParams?.range || 'today';
   let dateFilter: any = undefined;
   
   const now = new Date();
@@ -46,12 +47,17 @@ export default async function LiveTrafficPage({
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     dateFilter = { gte: startOfMonth };
   } else if (range === 'custom') {
-    const start = searchParams?.start as string;
-    const end = searchParams?.end as string;
+    const start = resolvedSearchParams?.start as string;
+    const end = resolvedSearchParams?.end as string;
     if (start && end) {
-      dateFilter = { 
-        gte: new Date(`${start}T00:00:00.000Z`), 
-        lte: new Date(`${end}T23:59:59.999Z`) 
+      // Parse custom dates in UTC timezone to match MongoDB stored timestamps
+      // HTML date inputs are YYYY-MM-DD; new Date() interprets as local timezone
+      // We need to convert to UTC to match the database's UTC timestamps
+      const startDate = new Date(start + 'T00:00:00.000Z');
+      const endDate = new Date(end + 'T23:59:59.999Z');
+      dateFilter = {
+        gte: startDate,
+        lte: endDate
       };
     }
   }

@@ -11,14 +11,14 @@ import { useAuth } from "@/components/providers/AuthProvider";
 import toast from "react-hot-toast";
 
 const navLinks = [
-    { name: "Services", href: "/services" },
-    { name: "Portfolio", href: "/portfolio" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "Estimator", href: "/estimator" },
-    { name: "Blog", href: "/blog" },
-    { name: "Tools", href: "/tools/image-editor" },
-    { name: "Job Hunter", href: "/admin/job-hunter" },
-    { name: "Contact", href: "/contact" },
+    { name: "Services", href: "/services", priority: "essential" as const },
+    { name: "Portfolio", href: "/portfolio", priority: "essential" as const },
+    { name: "Pricing", href: "/pricing", priority: "essential" as const },
+    { name: "Blog", href: "/blog", priority: "secondary" as const },
+    { name: "Estimator", href: "/estimator", priority: "secondary" as const },
+    { name: "Tools", href: "/tools/image-editor", priority: "tertiary" as const },
+    { name: "Job Hunter", href: "/admin/job-hunter", priority: "admin" as const },
+    { name: "Contact", href: "/contact", priority: "essential" as const },
 ];
 
 export default function Navbar() {
@@ -114,21 +114,32 @@ export default function Navbar() {
                     </Link>
 
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-8" role="menubar">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                role="menuitem"
-                                aria-current={pathname === link.href ? 'page' : undefined}
-                                className={cn(
-                                    "text-sm font-medium transition-colors hover:text-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md",
-                                    pathname === link.href ? "text-blue-500" : "text-slate-600 dark:text-slate-400"
-                                )}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
+                    <div className="hidden md:flex items-center gap-4 md:gap-6 xl:gap-8" role="menubar">
+                        {navLinks.map((link) => {
+                            // Show essential links from md, secondary from lg, tertiary from xl, admin from 2xl
+                            const showAt = {
+                                essential: 'md:flex',
+                                secondary: 'lg:flex',
+                                tertiary: 'xl:flex',
+                                admin: '2xl:flex',
+                            }[link.priority];
+
+                            return (
+                                <Link
+                                    key={link.name}
+                                    href={link.href}
+                                    role="menuitem"
+                                    aria-current={pathname === link.href ? 'page' : undefined}
+                                    className={cn(
+                                        "text-sm font-medium transition-colors hover:text-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md",
+                                        pathname === link.href ? "text-blue-500" : "text-slate-600 dark:text-slate-400",
+                                        showAt
+                                    )}
+                                >
+                                    {link.name}
+                                </Link>
+                            );
+                        })}
                         <div className="flex items-center gap-4">
                             <ThemeToggle />
 
