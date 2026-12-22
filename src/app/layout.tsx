@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export async function generateViewport(): Promise<ViewPort> {
+export async function generateViewport(): Promise<Viewport> {
   const data = await getCachedSystemSettings();
   return {
     themeColor: data?.brandColor || '#3B82F6',
