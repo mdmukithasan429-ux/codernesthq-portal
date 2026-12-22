@@ -29,6 +29,8 @@ export default function JobHunterPage() {
   const [sourceFilter, setSourceFilter] = useState<string>('all');
   const [minMatchFilter, setMinMatchFilter] = useState<number>(0);
   const [sortBy, setSortBy] = useState<'match' | 'recent' | 'budget'>('match');
+  const [remoteFilter, setRemoteFilter] = useState<boolean>(false);
+  const [dateFilter, setDateFilter] = useState<string>('all'); // 'all', '3days', 'week', 'month'
 
   const handleFetchJobs = async () => {
     setLoading(true);
@@ -116,7 +118,7 @@ mdmukithasan689@gmail.com`);
         setJobs(jobs.filter(j => j.id !== job.id));
         // Refresh applications
         const appsRes = await getSavedApplications();
-        if (appsRes.success) setApplications(appsRes.applications);
+        if (appsRes.success) setApplications(appsRes.applications || []);
       } else {
         toast.error(response.error || 'Failed to apply.');
       }
@@ -193,13 +195,24 @@ mdmukithasan689@gmail.com`);
     .filter(job => {
       if (sourceFilter !== 'all' && job.source !== sourceFilter) return false;
       if (job.matchScore < minMatchFilter) return false;
+      if (remoteFilter && !job.isRemote) return false;
+      if (dateFilter !== 'all' && job.postedDate) {
+        const jobDate = new Date(job.postedDate);
+        const now = new Date();
+        const diffDays = (now.getTime() - jobDate.getTime()) / (1000 * 60 * 60 * 24);
+        if (dateFilter === '3days' && diffDays > 3) return false;
+        if (dateFilter === 'week' && diffDays > 7) return false;
+        if (dateFilter === 'month' && diffDays > 30) return false;
+      }
       return true;
     })
     .sort((a, b) => {
       if (sortBy === 'match') return b.matchScore - a.matchScore;
       if (sortBy === 'recent') {
-        // Sort by posted time - this is a rough approximation since postedTime is a string
-        return 0;
+        // Sort by posted date - most recent first
+        const dateA = a.postedDate ? new Date(a.postedDate).getTime() : 0;
+        const dateB = b.postedDate ? new Date(b.postedDate).getTime() : 0;
+        return dateB - dateA;
       }
       if (sortBy === 'budget') {
         // Extract numeric budget for sorting
@@ -415,13 +428,36 @@ mdmukithasan689@gmail.com`);
                     <option value="budget">Sort: Highest Budget</option>
                   </select>
                 </div>
+                <div className="relative">
+                  <select
+                    value={dateFilter}
+                    onChange={(e) => setDateFilter(e.target.value)}
+                    className="pl-3 pr-8 py-2 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 appearance-none"
+                  >
+                    <option value="all">Any Date</option>
+                    <option value="3days">Last 3 Days</option>
+                    <option value="week">Last Week</option>
+                    <option value="month">Last Month</option>
+                  </select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={remoteFilter}
+                    onChange={(e) => setRemoteFilter(e.target.checked)}
+                    className="w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500"
+                  />
+                  <label className="text-sm text-slate-700 dark:text-slate-300 cursor-pointer">Remote Only</label>
+                </div>
               </div>
-              {(sourceFilter !== 'all' || minMatchFilter > 0 || sortBy !== 'match') && (
+              {(sourceFilter !== 'all' || minMatchFilter > 0 || sortBy !== 'match' || remoteFilter || dateFilter !== 'all') && (
                 <button
                   onClick={() => {
                     setSourceFilter('all');
                     setMinMatchFilter(0);
                     setSortBy('match');
+                    setRemoteFilter(false);
+                    setDateFilter('all');
                   }}
                   className="text-sm text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 font-medium flex items-center gap-1"
                 >
@@ -556,7 +592,7 @@ mdmukithasan689@gmail.com`);
                 {savedJobs.map((job) => (
                   <tr key={job.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
                     <td className="px-6 py-4 font-medium text-slate-900 dark:text-white">{job.title}</td>
-                    <td className="px-6 py-4 text-slate-600 dark:text-slate-400">{job.companyName}</td>
+                    <td className="px-6 py-4 text-slate-600 dark:text-slate-400">{job.clientName}</td>
                     <td className="px-6 py-4">
                       <span className="px-2 py-1 text-xs bg-slate-100 dark:bg-slate-800 rounded">{job.source}</span>
                     </td>
@@ -567,7 +603,7 @@ mdmukithasan689@gmail.com`);
                           <Send className="w-4 h-4" />
                           Apply
                         </button>
-                        <a href={job.jobUrl || '#'} target="_blank" rel="noopener noreferrer" className="p-2 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 dark:text-emerald-400 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 rounded-lg" title="View Original Posting">View</a>
+                        <a href={job.url || '#'} target="_blank" rel="noopener noreferrer" className="p-2 text-emerald-600 bg-emerald-50 hover:bg-emerald-100 dark:text-emerald-400 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 rounded-lg" title="View Original Posting">View</a>
                         <button onClick={() => handleRemoveSavedJob(job.id)} className="p-2 text-red-600 bg-red-50 hover:bg-red-100 dark:text-red-400 dark:bg-red-500/10 dark:hover:bg-red-500/20 rounded-lg" title="Remove"><Trash2 className="w-5 h-5" /></button>
                       </div>
                     </td>
@@ -635,6 +671,7 @@ mdmukithasan689@gmail.com`);
             </table>
           </div>
         )}
+      </div>
       </div>
 
       {/* 1-Click Apply Modal */}
@@ -722,7 +759,6 @@ mdmukithasan689@gmail.com`);
           </div>
         </div>
       )}
-    </div>
     </>
   );
 }

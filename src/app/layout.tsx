@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import MetaPixel from "@/components/MetaPixel";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import VisitorTracker from "@/components/analytics/VisitorTracker";
 import { getCachedSystemSettings } from "@/lib/cache/cached-queries";
 import { sanitizeCustomMarkup } from "@/lib/utils";
 
@@ -32,7 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     icons: data?.faviconUrl ? { icon: data.faviconUrl } : undefined,
     manifest: '/manifest.json',
-    themeColor: data?.brandColor || '#3B82F6',
     openGraph: {
       title,
       description: "Elite software agency + AI image studio. Build faster, look better.",
@@ -60,6 +60,13 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: siteUrl,
     },
+  };
+}
+
+export async function generateViewport(): Promise<ViewPort> {
+  const data = await getCachedSystemSettings();
+  return {
+    themeColor: data?.brandColor || '#3B82F6',
   };
 }
 
@@ -116,6 +123,7 @@ export default async function RootLayout({
           <AuthProvider>
             {/* GA4 universal route tracker */}
             <GoogleAnalytics />
+            <VisitorTracker />
             <Suspense fallback={null}>
               <MetaPixel />
             </Suspense>

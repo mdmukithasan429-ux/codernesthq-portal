@@ -103,58 +103,60 @@ export default function Navbar() {
             aria-label="Main navigation"
         >
             <div className="container mx-auto px-4 md:px-6">
-                <div className="flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-2 group" aria-label="CoderNestHQ Home">
+                <div className="flex items-center justify-between gap-4">
+                    <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label="CoderNestHQ Home">
                         <div className="p-2 bg-blue-600 rounded-lg group-hover:rotate-12 transition-transform" aria-hidden="true">
                             <Rocket className="w-5 h-5 text-white" />
                         </div>
-                        <span className="text-xl font-bold tracking-tighter text-foreground">
+                        <span className="text-xl font-bold tracking-tighter text-foreground whitespace-nowrap">
                             CoderNest<span className="text-primary">HQ</span>
                         </span>
                     </Link>
 
                     {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-4 md:gap-6 xl:gap-8" role="menubar">
-                        {navLinks.map((link) => {
-                            // Show essential links from md, secondary from lg, tertiary from xl, admin from 2xl
-                            const showAt = {
-                                essential: 'md:flex',
-                                secondary: 'lg:flex',
-                                tertiary: 'xl:flex',
-                                admin: '2xl:flex',
-                            }[link.priority];
+                    <div className="hidden md:flex items-center justify-end flex-1 gap-2 lg:gap-4 xl:gap-6 2xl:gap-8" role="menubar">
+                        <div className="flex items-center gap-2 lg:gap-4 xl:gap-6">
+                            {navLinks.map((link) => {
+                                // Show essential links from md, secondary from lg, tertiary from xl, admin from 2xl
+                                const showAt = {
+                                    essential: 'md:flex',
+                                    secondary: 'lg:flex',
+                                    tertiary: 'xl:flex',
+                                    admin: '2xl:flex',
+                                }[link.priority];
 
-                            return (
-                                <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    role="menuitem"
-                                    aria-current={pathname === link.href ? 'page' : undefined}
-                                    className={cn(
-                                        "text-sm font-medium transition-colors hover:text-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md",
-                                        pathname === link.href ? "text-blue-500" : "text-slate-600 dark:text-slate-400",
-                                        showAt
-                                    )}
-                                >
-                                    {link.name}
-                                </Link>
-                            );
-                        })}
-                        <div className="flex items-center gap-4">
+                                return (
+                                    <Link
+                                        key={link.name}
+                                        href={link.href}
+                                        role="menuitem"
+                                        aria-current={pathname === link.href ? 'page' : undefined}
+                                        className={cn(
+                                            "text-sm font-medium transition-colors hover:text-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-md whitespace-nowrap",
+                                            pathname === link.href ? "text-blue-500" : "text-slate-600 dark:text-slate-400",
+                                            showAt
+                                        )}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                        <div className="flex items-center gap-2 lg:gap-4 border-l border-slate-200 dark:border-slate-800 pl-2 lg:pl-4 ml-1 lg:ml-2">
                             <ThemeToggle />
 
                             {!loading && (
                                 appUser ? (
-                                    <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-2 lg:gap-3">
                                         <Link
                                             href={(appUser.role === 'SUPER_ADMIN' || appUser.role === 'EMPLOYEE') ? '/admin' : '/dashboard'}
-                                            className="px-5 py-2 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                                            className="px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-all shadow-md hover:shadow-blue-500/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 whitespace-nowrap"
                                         >
                                             Dashboard
                                         </Link>
                                         <button
                                             onClick={handleSignOut}
-                                            className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 rounded-md px-2 py-1"
+                                            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 rounded-md px-2 py-1"
                                         >
                                             Sign Out
                                         </button>
@@ -162,9 +164,9 @@ export default function Navbar() {
                                 ) : (
                                     <Link
                                         href="/auth/login"
-                                        className="px-5 py-2 rounded-full bg-slate-900 text-white dark:bg-white dark:text-black text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+                                        className="px-6 py-2.5 rounded-full bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/20 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 whitespace-nowrap"
                                     >
-                                        Sign In
+                                        Get Started
                                     </Link>
                                 )
                             )}
@@ -217,7 +219,7 @@ export default function Navbar() {
                                 <Link
                                     href={(appUser.role === 'SUPER_ADMIN' || appUser.role === 'EMPLOYEE') ? '/admin' : '/dashboard'}
                                     role="menuitem"
-                                    className="block w-full py-3 rounded-xl bg-blue-600 text-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                                    className="block w-full py-3 rounded-xl bg-blue-600 text-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 hover:bg-blue-700 transition-colors"
                                     onClick={() => setIsOpen(false)}
                                 >
                                     Dashboard
@@ -233,7 +235,7 @@ export default function Navbar() {
                             <Link
                                 href="/auth/login"
                                 role="menuitem"
-                                className="block w-full py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-black text-center font-bold mt-2 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+                                className="block w-full py-3 rounded-xl bg-blue-600 text-white text-center font-bold mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20"
                                 onClick={() => setIsOpen(false)}
                             >
                                 Get Started

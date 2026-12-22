@@ -6,6 +6,8 @@ import { prisma } from '@/lib/prisma';
 import { fetchLegiitLeads } from '@/services/legiit.service';
 import { fetchUpworkJobs } from '@/services/upwork.service';
 import { searchJobsWithSerper, searchJobsOnBoard } from '@/services/serper.service';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/authOptions';
 
 const KEYS_FILE_PATH = path.join(process.cwd(), 'data', 'api-keys.json');
 
@@ -52,9 +54,11 @@ export interface JobListing {
   source: string;
   budget: string;
   postedTime: string;
+  postedDate?: string;
   matchScore: number;
   description: string;
   url?: string;
+  isRemote?: boolean;
 }
 
 // 3. Fetch/Simulate Matching Jobs
@@ -219,6 +223,13 @@ export async function saveJobApplication(
   userInfo?: { fullName: string; email: string; phone?: string }
 ) {
   try {
+    // Get current user session
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return { success: false, error: 'Unauthorized. Please sign in to apply for jobs.' };
+    }
+    const userId = session.user.id;
+
     // Use provided user info or defaults
     const fullName = userInfo?.fullName || 'Anonymous Applicant';
     const email = userInfo?.email || 'no-email@example.com';
@@ -226,12 +237,8 @@ export async function saveJobApplication(
 
     const application = await prisma.application.create({
       data: {
+        userId,
         jobId: job.id,
-        jobTitle: job.title,
-        companyName: job.clientName,
-        source: job.source,
-        jobUrl: job.url,
-        matchScore: job.matchScore,
         fullName,
         email,
         phone,
@@ -281,17 +288,26 @@ export async function updateApplicationStatus(applicationId: string, status: 'ap
 // 9. Save job for later
 export async function saveJobForLater(job: JobListing) {
   try {
+    // Generate slug from title
+    const slug = job.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+      + '-' + job.id.slice(-8);
+
     const savedJob = await prisma.job.create({
       data: {
         id: job.id,
         title: job.title,
-        companyName: job.clientName,
+        slug,
+        company: job.clientName,
         source: job.source,
         jobUrl: job.url,
         matchScore: job.matchScore,
         description: job.description,
         budget: job.budget,
         location: 'Remote',
+        experience: 'Not specified',
         status: 'saved',
         postedAt: new Date(job.postedTime),
       }
@@ -315,11 +331,42 @@ export async function getSavedJobs() {
       orderBy: { createdAt: 'desc' }
     });
 
-    return { success: true, jobs };
+    // Map Prisma Job objects to JobListing format
+    const mappedJobs: JobListing[] = jobs.map(job => ({
+      id: job.id,
+      title: job.title,
+      clientName: job.company,
+      source: job.source || 'Unknown',
+      budget: job.budget || job.salary || 'Not specified',
+      postedTime: job.postedAt ? formatRelativeTime(job.postedAt) : 'Unknown',
+      postedDate: job.postedAt ? job.postedAt.toISOString() : undefined,
+      matchScore: job.matchScore || 0,
+      description: job.description || '',
+      url: job.jobUrl || undefined,
+      isRemote: job.remoteOk,
+    }));
+
+    return { success: true, jobs: mappedJobs };
   } catch (error: any) {
     console.error('Get Saved Jobs Error:', error);
     return { success: false, error: error.message || 'Failed to fetch saved jobs.' };
   }
+}
+
+// Helper to format relative time
+function formatRelativeTime(date: Date): string {
+  const now = new Date();
+  const diff = now.getTime() - date.getTime();
+  const minutes = Math.floor(diff / 60000);
+  const hours = Math.floor(diff / 3600000);
+  const days = Math.floor(diff / 86400000);
+
+  if (minutes < 1) return 'Just now';
+  if (minutes < 60) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
+  if (hours < 24) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+  if (days < 7) return `${days} day${days > 1 ? 's' : ''} ago`;
+  if (days < 30) return `${Math.floor(days / 7)} week${Math.floor(days / 7) > 1 ? 's' : ''} ago`;
+  return `${Math.floor(days / 30)} month${Math.floor(days / 30) > 1 ? 's' : ''} ago`;
 }
 
 // 11. Remove saved job

@@ -132,6 +132,23 @@ function mapToJobListing(result: SerperOrganicResult, keywords: string[], index:
     }
   }
 
+  // Determine if remote from title/snippet
+  const text = `${title} ${result.snippet || ''}`.toLowerCase();
+  const isRemote = text.includes('remote') || text.includes('work from home') || text.includes('wfh') || text.includes('distributed') || text.includes('anywhere');
+
+  // Parse posted date
+  let postedDate: string | undefined;
+  if (result.date) {
+    try {
+      const parsedDate = new Date(result.date);
+      if (!isNaN(parsedDate.getTime())) {
+        postedDate = parsedDate.toISOString();
+      }
+    } catch {
+      // Ignore invalid date
+    }
+  }
+
   return {
     id: `serper-${Date.now()}-${index}`,
     title: title,
@@ -139,6 +156,8 @@ function mapToJobListing(result: SerperOrganicResult, keywords: string[], index:
     source: 'Serper (Google Search)',
     budget: 'Market Rate', // Not available from search
     postedTime: result.date ? String(result.date) : 'Recently',
+    postedDate,
+    isRemote,
     matchScore,
     description: result.snippet || result.title || 'No description available for this posting.',
     url: result.link || '',
