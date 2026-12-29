@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { Alpha } from "lucide-react";
+import { Send } from "lucide-react";
 
 interface LeadFormData {
   name: string;
