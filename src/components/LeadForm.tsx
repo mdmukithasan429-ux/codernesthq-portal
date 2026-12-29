@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Send } from "lucide-react";
@@ -16,6 +16,7 @@ export function LeadForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (data: LeadFormData) => {
     setIsSubmitting(true);
@@ -71,9 +72,10 @@ export function LeadForm() {
 
           {!success && !isSubmitting && (
             <form
+              ref={formRef}
               onSubmit={(e) => {
                 e.preventDefault();
-                const formData = new FormData(form as HTMLFormElement);
+                const formData = new FormData(formRef.current);
                 const data: LeadFormData = {
                   name: formData.get("name") as string,
                   email: formData.get("email") as string,
