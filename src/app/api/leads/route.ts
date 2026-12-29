@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { triggerOnboardingWorkflow } from '@/lib/workflow';
 import { checkRateLimit, getClientIp } from '@/lib/ratelimit';
+import { triggerN8nLeadWebhook } from '@/lib/services/n8n.service';
 import { NextRequest } from 'next/server';
 
 export async function POST(request: Request) {
@@ -80,7 +81,7 @@ export async function POST(request: Request) {
     });
 
     // Trigger durable onboarding workflow via Upstash Workflow
-    triggerOnboardingWorkflow({
+    await triggerOnboardingWorkflow({
       leadId: newLead.id,
       email: newLead.email,
       name: newLead.name,
@@ -89,6 +90,23 @@ export async function POST(request: Request) {
       source: newLead.source,
       budget: newLead.budget,
     }).catch((err) => console.error('[Leads API] Failed to trigger onboarding workflow:', err));
+
+    // Trigger n8n webhook for lead automation
+    try {
+      await triggerN8nLeadWebhook({
+        id: newLead.id,
+        name: newLead.name,
+        email: newLead.email,
+        company: newLead.company,
+        serviceRequested: newLead.serviceRequested,
+        message: newLead.message,
+        budget: newLead.budget,
+        source: newLead.source,
+        createdAt: new Date().toISOString(),
+      }).catch((err) => console.error('[Leads API] Failed to trigger n8n lead webhook:', err));
+    } catch (err) {
+      console.error('[Leads API] n8n webhook trigger error:', err);
+    }
 
     return NextResponse.json({ success: true, data: newLead }, { status: 201 });
   } catch (error: unknown) {

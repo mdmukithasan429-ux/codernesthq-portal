@@ -7,6 +7,7 @@
 
 const N8N_API_URL = process.env.N8N_API_URL || 'http://localhost:5678/api/v1';
 const N8N_API_KEY = process.env.N8N_API_KEY;
+const N8N_LEAD_WEBHOOK_URL = process.env.N8N_LEAD_WEBHOOK_URL;
 
 /**
  * Helper to construct the API headers
@@ -107,6 +108,24 @@ export async function triggerWebhook(webhookUrl: string, payload: any) {
     return await res.json();
   } catch (error) {
     console.error('Error triggering n8n webhook:', error);
+    throw error;
+  }
+}
+
+/**
+ * Triggers the lead capture webhook for n8n automation
+ * Sends lead data to the configured n8n webhook URL
+ */
+export async function triggerN8nLeadWebhook(payload: any) {
+  try {
+    if (!N8N_LEAD_WEBHOOK_URL) {
+      console.warn('[n8n.service] N8N_LEAD_WEBHOOK_URL is not configured; skipping webhook trigger');
+      return;
+    }
+    const result = await triggerWebhook(N8N_LEAD_WEBHOOK_URL, payload);
+    return result;
+  } catch (error) {
+    console.error('[n8n.service] Failed to trigger n8n lead webhook:', error);
     throw error;
   }
 }
