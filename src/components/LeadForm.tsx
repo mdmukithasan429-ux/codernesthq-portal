@@ -40,7 +40,7 @@ export function LeadForm() {
     } catch (error: any) {
       console.error("Lead submission error", error);
       toast.error(
-        result?.error || "Something went wrong. Please try again later."
+        error.error || "Something went wrong. Please try again later."
       );
     } finally {
       setIsSubmitting(false);
@@ -52,7 +52,7 @@ export function LeadForm() {
       <div className="container mx-auto px-4 md:px-6 max-w-2xl">
         <div className="max-w-md mx-auto text-center">
           <div className="w-12 h-12 mx-auto mb-6 bg-blue-600 rounded-lg flex items-center justify-center">
-            <Alpha className="w-6 h-6 text-white" />
+            <Send className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-2xl font-bold md:text-3xl text-gray-900 dark:text-gray-100 mb-4">
             Get in Touch
