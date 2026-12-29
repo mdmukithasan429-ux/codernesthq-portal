@@ -75,6 +75,7 @@ export function LeadForm() {
               ref={formRef}
               onSubmit={(e) => {
                 e.preventDefault();
+                if (!formRef.current) return;
                 const formData = new FormData(formRef.current);
                 const data: LeadFormData = {
                   name: formData.get("name") as string,
